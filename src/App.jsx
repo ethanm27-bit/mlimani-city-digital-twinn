@@ -8,7 +8,7 @@ import { Vector3 } from 'three';
 
 const destinations = [
   { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'Tanzania’s first indoor air-conditioned shopping mall, opened in November 2006. The official site describes approximately 30,000 m² of retail space.', zone: 'Mall', position: [0, 0, 0], icon: 'retail', facts: ['Approx. 30,000 m² (official property information)', 'Opened November 2006', 'MDS Architecture documents a 10,000 m² Phase 2 addition to an existing 20,000 m² centre', 'Single-storey massing in this model is indicative, not a measured footprint'] },
-  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A separate conference and events facility within the Mlimani City complex. The public site provides dedicated venue and floor-plan information.', zone: 'Conference', position: [-112, 0, -64], icon: 'events', facts: ['Dedicated conference halls and meeting facilities', 'Separate facility from the retail mall', 'Exact external dimensions are not publicly verified'] },
+  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A separate conference and events facility within the Mlimani City complex. The public site provides dedicated venue and floor-plan information.', zone: 'Conference', position: [-104, 0, 28], icon: 'events', facts: ['Dedicated conference halls and meeting facilities', 'Separate facility from the retail mall', 'Exact external dimensions are not publicly verified'] },
   { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office', facts: ['Six double-storey A-grade buildings', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'The official office-park page gives approximately 15,000 m² total lettable space', 'Exact footprints, orientation and tenant allocation remain unverified'] },
   { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
   { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
@@ -220,7 +220,7 @@ function OfficeBlock({ position, index, selected, onSelect }) {
 
 function ConferenceCentre({ selected, onSelect }) {
   return (
-    <group position={[-112, 0, -64]}>
+    <group position={[-104, 0, 28]}>
       {/* Distinctive long, low conference building with glazed wings and stone entrance. */}
       <mesh position={[0, 4.5, 0]} castShadow receiveShadow onClick={onSelect}>
         <boxGeometry args={[76, 9, 56]} />
@@ -324,9 +324,9 @@ function Site({ selected, setSelected }) {
     return points;
   }, []);
   const officePositions = [
-    [95, 0, -58], [140, 0, -58],
-    [95, 0, -17], [140, 0, -17],
-    [95, 0, 24], [140, 0, 24]
+    [-172, 0, -48], [-127, 0, -48],
+    [-172, 0, -7], [-127, 0, -7],
+    [-172, 0, 34], [-127, 0, 34]
   ];
   return (
     <group>
@@ -495,7 +495,7 @@ function ArrivalSequence({ trigger, step, controlsRef, onComplete }) {
       { position: [164, 104, 148], target: [0, 4, 0] },
       { position: [88, 54, 122], target: [0, 6, 34] },
       { position: [-18, 62, 30], target: [-112, 5, -64] },
-      { position: [226, 72, 112], target: [118, 4, -18] }
+      { position: [-112, 72, 118], target: [-150, 4, -8] }
     ];
     const stop = stops[step] || stops[0];
     flight.current = {
@@ -549,7 +549,7 @@ function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger,
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <WalkControls enabled={walkMode && viewMode === 'mall'} />
       <ArrivalSequence trigger={arrivalTrigger} step={arrivalStep} controlsRef={controls} onComplete={onArrivalComplete} />
-      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
+      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault enableDamping dampingFactor={0.08} rotateSpeed={0.32} zoomSpeed={0.72} panSpeed={0.55} minDistance={38} maxDistance={420} maxPolarAngle={Math.PI / 2.35} minPolarAngle={0.42} target={[0, 4, 0]} />
     </>
   );
 }
