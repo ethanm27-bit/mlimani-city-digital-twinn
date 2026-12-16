@@ -1,3 +1,4 @@
+import React from 'react';
 import { useMemo, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Html, OrbitControls, Sky } from '@react-three/drei';
