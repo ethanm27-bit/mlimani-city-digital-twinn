@@ -186,6 +186,17 @@ function OfficeBlock({ position, index, selected, onSelect }) {
         <boxGeometry args={[3.6, 1.1, 0.28]} />
         <meshStandardMaterial color="#293c40" />
       </mesh>
+      {/* Recessed glazed lobby and projecting entrance canopy, based on office-park photography. */}
+      <FacadeGlass position={[0,2.15,depth/2+.42]} width={8.5} height={3.4} panes={4} tint="#29464b"/>
+      <mesh position={[0,4.05,depth/2+1.15]} castShadow><boxGeometry args={[12,.28,2.6]}/><meshStandardMaterial color="#e4dfd2" roughness={.65}/></mesh>
+      {[-5.2,5.2].map(x=><mesh key={'lobby-pier'+x} position={[x,2.1,depth/2+.7]}><boxGeometry args={[.55,4.2,.8]}/><meshStandardMaterial color="#b8a889" roughness={.9}/></mesh>)}
+      {/* Shallow continuous balcony / sunshade ledges above both window bands. */}
+      {[3.25,7.15].map(y=><mesh key={'shade'+y} position={[0,y,depth/2+.68]}><boxGeometry args={[width+1,.16,1.15]}/><meshStandardMaterial color="#e7e0d1" roughness={.62}/></mesh>)}
+      {/* Stone end-wall fins break up the long office elevations. */}
+      {[-1,1].map(side=><group key={'fin'+side}>{[-8,0,8].map(z=><mesh key={z} position={[side*(width/2+.06),4.3,z]}><boxGeometry args={[.35,8.2,.55]}/><meshStandardMaterial color="#b5a487" roughness={.94}/></mesh>)}</group>)}
+      <mesh position={[0,height+1.1,0]}><boxGeometry args={[width-4,.12,depth-4]}/><meshStandardMaterial color="#7c918c" roughness={.8}/></mesh>
+      <Html position={[0,1.1,depth/2+1.1]} center distanceFactor={70} style={{pointerEvents:'none'}}><div className="office-entrance">OFFICE {String(index+1).padStart(2,'0')}</div></Html>
+
       <Html position={[0, height + 2.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
         <div className={`scene-label ${selected ? 'active' : ''}`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
       </Html>
@@ -211,6 +222,16 @@ function ConferenceCentre({ selected, onSelect }) {
       <FacadeGlass position={[22, 4.0, 28.2]} width={29} height={6.3} panes={12} tint="#526d70" />
       <FacadeGlass position={[-38.2, 4.0, 0]} width={54} height={6.1} panes={18} tint="#526d70" />
       <FacadeGlass position={[38.2, 4.0, 0]} width={54} height={6.1} panes={18} tint="#526d70" />
+      {/* A secondary perpendicular wing gives the conference building its photographed, articulated plan. */}
+      <group position={[-13,0,-25]}>
+        <mesh position={[0,4.1,0]} castShadow><boxGeometry args={[50,8.2,22]}/><meshStandardMaterial color="#d8d4c8" roughness={.84}/></mesh>
+        <mesh position={[0,8.45,0]} castShadow><boxGeometry args={[52,.55,24]}/><meshStandardMaterial color="#e8e6dc" roughness={.6}/></mesh>
+        <FacadeGlass position={[0,3.9,11.15]} width={42} height={5.8} panes={16} tint="#5b7777"/>
+        {[-22,22].map(x=><mesh key={x} position={[x,4.1,11.7]}><boxGeometry args={[1.4,7.7,.9]}/><meshStandardMaterial color="#b6a17f" roughness={.92}/></mesh>)}
+      </group>
+      {/* Roof overhang and structural columns create a recognisable conference arrival porch. */}
+      <mesh position={[0,7.2,35.2]} castShadow><boxGeometry args={[30,.5,13]}/><meshStandardMaterial color="#eeeae0" roughness={.56}/></mesh>
+      {[-12,-6,6,12].map(x=><mesh key={'porch'+x} position={[x,3.5,35.2]}><cylinderGeometry args={[.2,.22,7,12]}/><meshStandardMaterial color="#c7c5bb" metalness:.25 roughness={.45}/></mesh>)}
       {/* Central warm stone-clad identity wall */}
       <mesh position={[0, 4.5, 29.1]} castShadow>
         <boxGeometry args={[17, 8.2, 1.9]} />
@@ -267,6 +288,15 @@ function ParkingArea({ position, width = 42, depth = 24, rows = 2 }) {
       ))}
     </group>
   );
+}
+
+function ParkedCar({position=[0,0,0],color='#d8d9d5',rotation=0}) {
+  return <group position={position} rotation={[0,rotation,0]}>
+    <mesh position={[0,.72,0]} castShadow><boxGeometry args={[2.05,1.05,4.25]}/><meshStandardMaterial color={color} metalness:.22 roughness:.38}/></mesh>
+    <mesh position={[0,1.38,-.12]}><boxGeometry args={[1.72,.62,2.05]}/><meshStandardMaterial color="#5a7377" metalness:.48 roughness:.22}/></mesh>
+    {[-1,1].flatMap(side=>[-1.35,1.35].map(z=><mesh key={side+'-'+z} position={[side*1.02,.42,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.36,.36,.18,14]}/><meshStandardMaterial color="#252a2b"/></mesh>))}
+    <mesh position={[0,.4,2.14]}><boxGeometry args={[1.7,.22,.08]}/><meshBasicMaterial color="#f6eee0"/></mesh>
+  </group>;
 }
 
 function Site({ selected, setSelected }) {
@@ -335,6 +365,16 @@ function Site({ selected, setSelected }) {
       {officePositions.map((position, i) => (
         <OfficeBlock key={i} position={position} index={i} selected={selected === `office-${i + 1}`} onSelect={() => setSelected(`office-${i + 1}`)} />
       ))}
+      {/* A few parked vehicles establish scale in the arrival and office courts. */}
+      <ParkedCar position={[-91,.05,54]} color="#e5e4dc" rotation={Math.PI/2}/>
+      <ParkedCar position={[-82,.05,54]} color="#8c9a9a" rotation={Math.PI/2}/>
+      <ParkedCar position={[-73,.05,54]} color="#303d43" rotation={Math.PI/2}/>
+      <ParkedCar position={[101,.05,57]} color="#e0e0d8" rotation={Math.PI/2}/>
+      <ParkedCar position={[110,.05,57]} color="#a7b4ae" rotation={Math.PI/2}/>
+      <ParkedCar position={[119,.05,57]} color="#313b3c" rotation={Math.PI/2}/>
+      <ParkedCar position={[-116,.05,-110]} color="#e3e0d5" rotation={Math.PI/2}/>
+      {/* Office-park landscaped forecourt: low planting beds and pedestrian links. */}
+      {Array.from({length:6}).map((_,i)=><group key={'office-planter'+i} position={[84+i*15,0,39]}><mesh position={[0,.35,0]}><boxGeometry args={[7,.7,2.4]}/><meshStandardMaterial color="#9a927e"/></mesh><mesh position={[0,1.05,0]}><sphereGeometry args={[1.25,8,6]}/><meshStandardMaterial color="#647d58"/></mesh></group>)}
       {/* Landscaped islands and palm-lined pedestrian edges */}
       {trees.map(([x, z], i) => <Tree key={i} position={[x, 0, z]} palm={i % 4 === 0} />)}
       {Array.from({ length: 14 }).map((_, i) => <Tree key={`front-palm-${i}`} position={[-29 + i * 4.5, 0, 27]} palm />)}
