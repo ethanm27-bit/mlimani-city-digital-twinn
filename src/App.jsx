@@ -37,7 +37,7 @@ function MallComplex({ selected, onSelect }) {
   const warmStone = '#c8b99d';
   const charcoal = '#263237';
   return (
-    <group position={[0, 0, 0]}>
+    <group position={[0, 0, 0]} scale={[1.2, 1, 1.2]}>
       {/* Broad, low-rise retail massing. Exact footprint and floor count remain unverified. */}
       <mesh position={[0, 6.2, 0]} castShadow receiveShadow onClick={onSelect}>
         <boxGeometry args={[116, 12.4, 76]} />
