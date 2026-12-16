@@ -486,19 +486,26 @@ function WalkControls({enabled}) {
 }
 
 
-function ArrivalSequence({ trigger, controlsRef, onComplete }) {
+function ArrivalSequence({ trigger, step, controlsRef, onComplete }) {
   const { camera } = useThree();
   const flight = useRef(null);
   useEffect(() => {
     if (!trigger || !controlsRef.current) return;
+    const stops = [
+      { position: [164, 104, 148], target: [0, 4, 0] },
+      { position: [88, 54, 122], target: [0, 6, 34] },
+      { position: [-18, 62, 30], target: [-112, 5, -64] },
+      { position: [226, 72, 112], target: [118, 4, -18] }
+    ];
+    const stop = stops[step] || stops[0];
     flight.current = {
-      elapsed: 0, duration: 6.5,
+      elapsed: 0, duration: 5.2,
       fromPosition: camera.position.clone(),
-      toPosition: new Vector3(164, 104, 148),
+      toPosition: new Vector3(...stop.position),
       fromTarget: controlsRef.current.target.clone(),
-      toTarget: new Vector3(0, 4, 0)
+      toTarget: new Vector3(...stop.target)
     };
-  }, [trigger, camera, controlsRef]);
+  }, [trigger, step, camera, controlsRef]);
   useFrame((_, delta) => {
     const f = flight.current;
     const controls = controlsRef.current;
@@ -514,7 +521,7 @@ function ArrivalSequence({ trigger, controlsRef, onComplete }) {
   return null;
 }
 
-function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalPlaying, onArrivalComplete }) {
+function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalStep, arrivalPlaying, onArrivalComplete }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
@@ -541,7 +548,7 @@ function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger,
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <WalkControls enabled={walkMode && viewMode === 'mall'} />
-      <ArrivalSequence trigger={arrivalTrigger} controlsRef={controls} onComplete={onArrivalComplete} />
+      <ArrivalSequence trigger={arrivalTrigger} step={arrivalStep} controlsRef={controls} onComplete={onArrivalComplete} />
       <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
     </>
   );
@@ -556,6 +563,8 @@ export default function App() {
   const [intro, setIntro] = useState(true);
   const [arrivalTrigger, setArrivalTrigger] = useState(0);
   const [arrivalPlaying, setArrivalPlaying] = useState(false);
+  const [tourActive, setTourActive] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
   const [activeTab, setActiveTab] = useState('all');
   const selectedPlace = (() => { const found = destinations.find(d => d.id === selected) || mallUnits.find(d => d.id === selected); return found?.id.startsWith('unit-') ? {...found, zone:'Mall interior prototype', detail:'This destination is represented as a wayfinding placeholder in the interior reconstruction. Its exact unit position and dimensions have not been verified against a dimensioned architectural plan.', facts:['Unit identity may be supported by dated owner or property references','Position, dimensions and adjacency are schematic placeholders','Current occupancy and exact unit number have not been independently confirmed']} : found; })();
   const directoryItems = viewMode === 'mall' ? mallUnits.filter(d => d.id !== 'unit-gardens') : destinations;
@@ -564,7 +573,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
-        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} arrivalTrigger={arrivalTrigger} arrivalPlaying={arrivalPlaying} onArrivalComplete={() => setArrivalPlaying(false)} />
+        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} arrivalTrigger={arrivalTrigger} arrivalStep={tourStep} arrivalPlaying={arrivalPlaying} onArrivalComplete={() => setArrivalPlaying(false)} />
       </Canvas>
 
       <header className="topbar">
@@ -573,10 +582,20 @@ export default function App() {
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
         <div className="top-center"><span className="live-dot" /> INTERACTIVE RECONSTRUCTION <i> / </i> EARLY ACCESS</div>
-        <div className="top-controls"><button className="mode-btn arrival-btn" onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setShowDirectory(false);setArrivalPlaying(true);setArrivalTrigger(v => v + 1);}}>THE ARRIVAL</button><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setWalkMode(false);setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
+        <div className="top-controls"><button className="mode-btn arrival-btn" onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setShowDirectory(false);setTourActive(true);setTourStep(0);setArrivalPlaying(true);setArrivalTrigger(v => v + 1);}}>GUIDED TOUR</button><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setWalkMode(false);setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
       <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
+      {tourActive && <section className="tour-panel">
+        <div className="eyebrow">GUIDED SITE TOUR · {String(tourStep + 1).padStart(2,'0')} / 04</div>
+        <h2>{['The whole complex','The retail mall','Conference & events','The office park'][tourStep]}</h2>
+        <p>{['Start with the relationship between the mall, office park, conference centre and shared grounds.','A closer look at the main shopping building and its public-facing entrance.','The separate conference facility, presented as a distinct destination within the complex.','Six double-storey office buildings form the office park.'][tourStep]}</p>
+        <div className="tour-actions">
+          <button disabled={tourStep===0 || arrivalPlaying} onClick={()=>{setTourStep(v=>v-1);setArrivalPlaying(true);setArrivalTrigger(v=>v+1);}}>BACK</button>
+          <button onClick={()=>{if(tourStep===3){setTourActive(false);setArrivalPlaying(false);}else{setTourStep(v=>v+1);setArrivalPlaying(true);setArrivalTrigger(v=>v+1);}}}>{tourStep===3?'FINISH TOUR':'NEXT STOP'} <span>→</span></button>
+          <button className="tour-exit" onClick={()=>{setTourActive(false);setArrivalPlaying(false);}}>EXIT</button>
+        </div>
+      </section>}
       {viewMode === 'mall' && <button className={walkMode?'walk-toggle active':'walk-toggle'} onClick={()=>setWalkMode(v=>!v)}>{walkMode?'EXIT WALK':'WALK THROUGH'} <span>{walkMode?'WASD · ←→ TURN':'ENTER THE MALL'}</span></button>}
       {viewMode === 'mall' && walkMode && <div className="walk-pad">
         <button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'w'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))}>↑</button>
