@@ -168,6 +168,15 @@ function OfficeBlock({ position, index, selected, onSelect }) {
         <boxGeometry args={[width + 1.2, 0.4, depth + 1.2]} />
         <meshStandardMaterial color="#343c3b" roughness={0.68} />
       </mesh>
+      {/* Shallow dark pitched roof and generous eaves, matching the office-park exterior reference. */}
+      <mesh position={[0,height+.95,depth/4]} rotation={[.18,0,0]} castShadow>
+        <boxGeometry args={[width+2,.28,depth/2+2]}/>
+        <meshStandardMaterial color="#4b504c" roughness={.72}/>
+      </mesh>
+      <mesh position={[0,height+.95,-depth/4]} rotation={[-.18,0,0]} castShadow>
+        <boxGeometry args={[width+2,.28,depth/2+2]}/>
+        <meshStandardMaterial color="#4b504c" roughness={.72}/>
+      </mesh>
       {/* Two continuous ribbon-window floors */}
       {[2.15, 6.05].map((y, floor) => (
         <group key={floor}>
@@ -567,8 +576,9 @@ export default function App() {
           <h2>{selectedPlace.name}</h2>
           <p>{selectedPlace.detail}</p>
           {selectedPlace.facts && <ul className="fact-list">{selectedPlace.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>}
-          <span className="card-note">SITE POSITION · INDICATIVE, NOT SURVEYED</span>
+          <span className="card-note">POSITION · INDICATIVE, NOT SURVEYED</span>
           {selectedPlace.id === 'mall' && <a className="source-link" href="https://www.mlimanicity.co.tz/mall_floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL MALL FLOOR PLAN ↗</a>}
+          {selectedPlace.id.startsWith('office-') && <a className="source-link" href="https://www.mlimanicity.co.tz/work" target="_blank" rel="noreferrer">OFFICIAL OFFICE PARK INFORMATION ↗</a>}
           {selectedPlace.id === 'conference' && <a className="source-link" href="https://www.mlimanicity.co.tz/conference_floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL CONFERENCE FLOOR PLAN ↗</a>}
           {selectedPlace.id.startsWith('tenant-') && <a className="source-link" href="https://apis.bse.co.bw/storage/disclosures/07/2023/3971.pdf" target="_blank" rel="noreferrer">VIEW TURNSTAR 2023 ANNUAL REPORT ↗</a>}
         </section>
@@ -585,9 +595,9 @@ export default function App() {
         <div className="intro-content">
           <div className="eyebrow"><span className="live-dot"/> A NEW PERSPECTIVE ON DAR ES SALAAM</div>
           <div className="intro-title">A place.<br/><em>In another dimension.</em></div>
-          <p>Explore a 3D reconstruction of Mlimani City, informed by its published floor plan and photographic references.</p>
+          <p>Explore a 3D reconstruction of Mlimani City, informed by public property information, published plans and photographic references. Geometry remains indicative wherever measured drawings are unavailable.</p>
           <button className="enter-btn" onClick={() => setIntro(false)}>ENTER THE EXPERIENCE <ChevronRight size={17}/></button>
-          <div className="intro-meta"><span>MLIMANI CITY</span><span>06°46′ S / 39°12′ E</span><span>FLOOR-PLAN INFORMED MODEL</span></div>
+          <div className="intro-meta"><span>MLIMANI CITY</span><span>06°46′ S / 39°12′ E</span><span>PUBLIC-SOURCE RECONSTRUCTION</span></div>
         </div>
         <div className="intro-bottom"><span>ARCHITECTURE · COMMERCE · COMMUNITY</span><span>SCROLL TO EXPLORE <span className="scroll-line"/></span></div>
       </div>}
