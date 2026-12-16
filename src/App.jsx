@@ -376,7 +376,7 @@ export default function App() {
   const selectedPlace = (() => { const found = destinations.find(d => d.id === selected) || mallUnits.find(d => d.id === selected); return found?.id.startsWith('unit-') ? {...found, zone:'Mall floor plan', detail:'Mapped from the floor plan you supplied. Its relative position is reconstructed; exact dimensions and current occupancy are not verified.', facts:['Unit identity and relative arrangement transcribed from the supplied mall plan','Unit size and position are schematic, not measured','Current tenant status has not been independently confirmed']} : found; })();
   const directoryItems = viewMode === 'mall' ? mallUnits.filter(d => d.id !== 'unit-gardens') : destinations;
   const filtered = directoryItems.filter(d => (activeTab === 'all' || (activeTab === 'office' ? (d.type === 'Offices' || d.zone === 'Office Park tenant record') : activeTab === 'mall' ? (d.id === 'mall' || d.zone === 'Mall tenant record' || d.id.startsWith('unit-')) : d.id === 'conference')) && d.name.toLowerCase().includes(query.toLowerCase()));
-  const focus = (id) => { setSelected(id); if(id.startsWith('unit-')) setViewMode('mall'); setShowDirectory(false); };
+  const focus = (id) => { setSelected(id); if(id.startsWith('unit-')) {setViewMode('mall');setActiveTab('all');} setShowDirectory(false); };
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
@@ -389,7 +389,7 @@ export default function App() {
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
         <div className="top-center"><span className="live-dot" /> DIGITAL TWIN <i> / </i> EARLY ACCESS</div>
-        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setSelected('mall')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setSelected('unit-shoppers')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
+        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
       <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
