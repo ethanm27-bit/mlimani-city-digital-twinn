@@ -342,6 +342,53 @@ function Site({ selected, setSelected }) {
   );
 }
 
+const mallUnits = [
+{id:'unit-nmb',name:'NMB Bank',x:-116,z:-20,w:18,d:27,color:'#d9782f',kind:'bank'},
+{id:'unit-crdb',name:'CRDB Bank',x:-95,z:-20,w:22,d:27,color:'#e8e4d8',kind:'bank'},
+{id:'unit-max',name:'Max',x:-70,z:-20,w:16,d:27,color:'#249fd0'},
+{id:'unit-shop5',name:'Shop 5',x:-51,z:-20,w:19,d:27,color:'#e9e4d8'},
+{id:'unit-store',name:'Store',x:-29,z:-28,w:17,d:15,color:'#9c7449'},
+{id:'unit-woolworths',name:'Woolworths',x:-29,z:-9,w:17,d:20,color:'#b7b4b0'},
+{id:'unit-shoppers',name:'Shoppers Supermarket',x:9,z:-23,w:54,d:32,color:'#5dbb70'},
+{id:'unit-mrdiscount',name:'Mr Discount',x:67,z:-23,w:53,d:32,color:'#ed1717'},
+{id:'unit-mrprice',name:'Mr Price',x:98,z:-23,w:12,d:30,color:'#df2424'},
+{id:'unit-defacto',name:'DeFacto',x:125,z:-23,w:25,d:30,color:'#eee9df'},
+{id:'unit-lcwaikiki',name:'LC Waikiki',x:154,z:0,w:18,d:58,color:'#f3f1e9'},
+{id:'unit-splash',name:'Splash',x:126,z:23,w:25,d:22,color:'#d4b0d6'},
+{id:'unit-shop29',name:'Shop 29',x:125,z:-40,w:25,d:12,color:'#f1eee5'},
+{id:'unit-bankcourt',name:'Banking Court',x:-104,z:20,w:39,d:18,color:'#e6e1d4'},
+{id:'unit-kcb',name:'KCB',x:-116,z:38,w:18,d:13,color:'#75b52b'},
+{id:'unit-dtb',name:'DTB',x:-95,z:38,w:18,d:13,color:'#d51f3d'},
+{id:'unit-shopfloor-west',name:'Retail units · West',x:-53,z:27,w:42,d:22,color:'#d8d3c5'},
+{id:'unit-shopfloor-centre',name:'Retail units · Central',x:0,z:27,w:52,d:22,color:'#d8d3c5'},
+{id:'unit-shopfloor-east',name:'Retail units · East',x:72,z:27,w:35,d:22,color:'#d8d3c5'}
+];
+
+function MallInterior({selected,setSelected}) {
+  return <group>
+    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.22,5]} receiveShadow><planeGeometry args={[355,112]}/><meshStandardMaterial color="#d8d5cb" roughness={.86}/></mesh>
+    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.12,0]}><planeGeometry args={[320,18]}/><meshStandardMaterial color="#e7e4db" roughness={.78}/></mesh>
+    {Array.from({length:32}).map((_,i)=><mesh key={'tile-'+i} rotation={[-Math.PI/2,0,0]} position={[-155+i*10,-.09,0]}><planeGeometry args={[.12,17]}/><meshBasicMaterial color="#b8b4a8"/></mesh>)}
+    {mallUnits.map(unit=>{
+      const active=selected===unit.id;
+      return <group key={unit.id} position={[unit.x,0,unit.z]}>
+        <mesh position={[0,2.2,0]} castShadow receiveShadow onClick={()=>setSelected(unit.id)}><boxGeometry args={[unit.w,4.4,unit.d]}/><meshStandardMaterial color={active?'#d6b77f':unit.color} roughness={.78}/></mesh>
+        <mesh position={[0,4.45,0]}><boxGeometry args={[unit.w+.5,.22,unit.d+.5]}/><meshStandardMaterial color="#f2efe7"/></mesh>
+        <mesh position={[0,2.05,unit.d/2+.09]}><boxGeometry args={[Math.max(3,unit.w-1),3.5,.12]}/><meshStandardMaterial color="#35535a" metalness={.3} roughness={.25}/></mesh>
+        {Array.from({length:Math.max(2,Math.floor(unit.w/4))}).map((_,j)=><mesh key={j} position={[-unit.w/2+2+j*4,2.05,unit.d/2+.17]}><boxGeometry args={[.07,3.5,.06]}/><meshStandardMaterial color="#b7ae9a"/></mesh>)}
+        <Html position={[0,5.7,0]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className={active?'mall-unit-label active':'mall-unit-label'}>{unit.name}</div></Html>
+      </group>;
+    })}
+    {[-13,13].map((z,side)=><group key={side}>{Array.from({length:18}).map((_,i)=><group key={i} position={[-144+i*17,0,z]}><mesh position={[0,2.7,0]}><cylinderGeometry args={[.32,.38,5.4,12]}/><meshStandardMaterial color="#b8b3a7"/></mesh><mesh position={[0,5.45,0]}><cylinderGeometry args={[.55,.55,.2,12]}/><meshStandardMaterial color="#9d9b91"/></mesh></group>)}</group>)}
+    {Array.from({length:11}).map((_,i)=><group key={'ceiling-'+i} position={[-145+i*29,8.3,0]}><mesh><boxGeometry args={[20,.35,18]}/><meshStandardMaterial color="#f5f3ec" roughness={.45}/></mesh><mesh position={[0,-.17,0]}><boxGeometry args={[16,.06,14]}/><meshBasicMaterial color="#d9e3df"/></mesh><mesh position={[0,-.2,0]}><boxGeometry args={[14,.03,12]}/><meshBasicMaterial color="#fffdf4"/></mesh></group>)}
+    {[-7,7].map(z=>Array.from({length:16}).map((_,i)=><mesh key={'light'+z+i} position={[-140+i*18,7.9,z]}><boxGeometry args={[5,.08,.28]}/><meshBasicMaterial color="#fff6d8"/></mesh>))}
+    {[-10,10].map(z=>Array.from({length:13}).map((_,i)=><group key={'planter'+z+i} position={[-132+i*22,0,z]}><mesh position={[0,.45,0]}><boxGeometry args={[2.3,.9,2.3]}/><meshStandardMaterial color="#716c5e"/></mesh><mesh position={[0,1.65,0]}><sphereGeometry args={[1.2,9,7]}/><meshStandardMaterial color="#617c5b"/></mesh></group>))}
+    <mesh position={[0,8.9,0]}><boxGeometry args={[320,.22,42]}/><meshStandardMaterial color="#f2f0e8"/></mesh>
+    <Html position={[0,10,-48]} center distanceFactor={110} style={{pointerEvents:'none'}}><div className="interior-title">MLIMANI CITY MALL · INTERIOR RECONSTRUCTION</div></Html>
+    <Html position={[0,5,0]} center distanceFactor={95} style={{pointerEvents:'none'}}><div className="interior-wayfinding">MAIN MALL CONCOURSE</div></Html>
+  </group>;
+}
+
 function Experience({ selected, setSelected, viewMode }) {
   const controls = useRef(null);
   const { camera } = useThree();
