@@ -562,9 +562,9 @@ export default function App() {
         </section>
       )}
 
-      <div className="bottom-left"><span className="north">N</span><Compass size={14}/> DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM</div>
+      <div className="bottom-left"><span className="north">N</span><Compass size={14}/> {walkMode && viewMode === 'mall' ? 'WASD TO MOVE · ARROWS TO TURN' : 'DRAG TO ORBIT · SCROLL TO ZOOM'}</div>
       <div className="bottom-right">
-        <button onClick={() => {setSelected('mall'); setShowDirectory(true);}}><LocateFixed size={15}/> RESET VIEW</button>
+        <button onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setShowDirectory(true);}}><LocateFixed size={15}/> RESET VIEW</button>
         <span className="coords">6°46' S&nbsp;&nbsp; 39°12' E</span>
       </div>
 
