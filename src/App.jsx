@@ -435,12 +435,13 @@ function WalkControls({enabled}) {
   const keys=useRef({});
   const yaw=useRef(0);
   useEffect(()=>{
+    if(!enabled)return;
     const down=e=>{if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){keys.current[e.key.toLowerCase()]=true;e.preventDefault();}};
     const up=e=>{keys.current[e.key.toLowerCase()]=false;};
     window.addEventListener('keydown',down);
     window.addEventListener('keyup',up);
     return ()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};
-  },[]);
+  },[enabled]);
   useEffect(()=>{if(enabled){camera.position.set(0,1.68,42);yaw.current=0;camera.rotation.set(0,0,0);}},[enabled,camera]);
   useFrame((_,delta)=>{
     if(!enabled)return;
