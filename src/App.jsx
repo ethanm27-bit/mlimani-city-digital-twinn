@@ -88,6 +88,13 @@ function MallComplex({ selected, onSelect }) {
           <meshStandardMaterial color={i % 3 === 0 ? stone : warmStone} roughness={0.9} />
         </mesh>
       ))}
+      {/* Entrance identity and adjoining anchor-store signage, based on supplied facade photographs. */}
+      <group position={[34, 0, 39.45]}>
+        <mesh position={[0, 9.4, 0]}><boxGeometry args={[26, 2.5, 1.1]}/><meshStandardMaterial color="#1c262a" roughness={.55}/></mesh>
+        <Html position={[0,9.4,.7]} center distanceFactor={95} style={{pointerEvents:'none'}}><div className="anchor-sign cinema">CENTURY CINEMAX</div></Html>
+        <mesh position={[0, 4.4, .05]}><boxGeometry args={[22, 2.6, 1.2]}/><meshStandardMaterial color="#555b59" roughness={.65}/></mesh>
+        <Html position={[0,4.4,.75]} center distanceFactor={95} style={{pointerEvents:'none'}}><div className="anchor-sign kfc">KFC · RESTAURANT</div></Html>
+      </group>
       {/* Textured stone-clad retail piers and dark sign fascia */}
       {[-48, -24, 24, 48].map(x => (
         <mesh key={x} position={[x, 5.7, 39.1]}>
@@ -119,7 +126,7 @@ function MallComplex({ selected, onSelect }) {
           <meshStandardMaterial color="#7b8580" metalness={0.62} roughness={0.32} />
         </mesh>
       ))}
-      {[-9, 9].map(x => <mesh key={x} position={[x, 3.8, 41.9]}><boxGeometry args={[0.42, 7.4, 0.42]} /><meshStandardMaterial color="#d6cbb5" /></mesh>)}
+      {[-9, 9].map(x => <mesh key={x} position={[x, 3.8, 41.9]}><cylinderGeometry args={[0.48, 0.48, 7.4, 20]} /><meshStandardMaterial color="#9da4a1" metalness={0.62} roughness={0.28} /></mesh>)}
       {/* Shop signage bands, varied in colour and width; no tenant names invented */}
       {Array.from({ length: 11 }).map((_, i) => (
         <group key={i} position={[-47 + i * 9.4, 6.35, 39.15]}>
