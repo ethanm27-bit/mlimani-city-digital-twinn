@@ -317,7 +317,7 @@ function Experience({ selected, setSelected }) {
       <ambientLight intensity={1.1} />
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       <Site selected={selected} setSelected={setSelected} />
-      <OrbitControls makeDefault minDistance={18} maxDistance={290} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[12, 0, -12]} />
+      <OrbitControls makeDefault minDistance={18} maxDistance={500} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[12, 0, -12]} />
     </>
   );
 }
@@ -333,7 +333,7 @@ export default function App() {
   const focus = (id) => { setSelected(id); setShowDirectory(false); };
   return (
     <main className="app-shell">
-      <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [220, 190, 250], fov: 40 }}>
+      <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [245, 210, 280], fov: 40 }}>
         <Experience selected={selected} setSelected={setSelected} />
       </Canvas>
 
