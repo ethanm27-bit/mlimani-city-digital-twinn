@@ -536,12 +536,12 @@ export default function App() {
         </div>
         <div className="searchbox"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search places..." /><span>⌘ K</span></div>
         <div className="filter-row">
-          {['all','office','mall','conference'].map((t) => <button key={t} className={activeTab === t ? 'filter active' : 'filter'} onClick={() => setActiveTab(t)}>{t === 'all' ? 'All' : t === 'office' ? 'Offices' : t === 'mall' ? 'Mall' : 'Events'}</button>)}
+          {(viewMode === 'mall' ? ['all','mall'] : ['all','office','mall','conference']).map((t) => <button key={t} className={activeTab === t ? 'filter active' : 'filter'} onClick={() => setActiveTab(t)}>{t === 'all' ? 'All' : t === 'office' ? 'Offices' : t === 'mall' ? 'Mall' : 'Events'}</button>)}
         </div>
         <div className="results-label">{filtered.length} DESTINATIONS <span>SELECT TO LOCATE</span></div>
         <div className="place-list">
           {filtered.map((d) => <button className={selected === d.id ? 'place-row selected' : 'place-row'} key={d.id} onClick={() => focus(d.id)}>
-            <span className="place-icon">{d.type === 'Offices' ? <Building2 size={17}/> : d.id === 'conference' ? <Ticket size={17}/> : <Utensils size={17}/>}</span>
+            <span className="place-icon">{d.type === 'Offices' ? <Building2 size={17}/> : d.id === 'conference' ? <Ticket size={17}/> : d.id.startsWith('unit-') ? <MapPin size={17}/> : <Utensils size={17}/>}</span>
             <span className="place-copy"><strong>{d.name}</strong><small>{d.zone} · {d.type}</small></span><ChevronRight size={16}/>
           </button>)}
         </div>
