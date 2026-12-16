@@ -19,3 +19,5 @@
 @media(max-width:700px){.top-controls{gap:4px}.mode-btn{padding:8px 7px;font-size:8px}.top-action{padding:8px 9px;font-size:8px}.topbar{gap:8px}.mall-unit-label{font-size:7px;padding:4px 5px}}
 
 @media(max-width:700px){.brand{gap:8px}.brand small{display:none}.brand strong{font-size:9px}.brand-mark{width:23px;height:23px}.top-controls{gap:3px}.mode-btn{padding:7px 5px;font-size:7px;letter-spacing:.05em}.top-action{padding:7px 6px;font-size:7px;gap:5px}}
+
+.anchor-sign{font:700 10px 'DM Mono',monospace;letter-spacing:.12em;color:#f5f1e7;padding:7px 10px;white-space:nowrap;text-align:center}.anchor-sign.cinema{color:#e8c15e;font-size:11px}.anchor-sign.kfc{font-size:12px;letter-spacing:.16em}
