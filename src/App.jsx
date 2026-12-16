@@ -82,6 +82,11 @@ function MallComplex({ selected, onSelect }) {
       </mesh>
       {/* Front elevation: a sequence of retail bays, glazed shopfronts and stone piers */}
       <FacadeGlass position={[0, 3.35, 38.25]} width={104} height={5.3} panes={28} tint="#314b50" />
+      {/* Repeated shallow shop canopies give the public frontage a human scale. */}
+      {Array.from({length:14}).map((_,i)=><group key={'retail-canopy-'+i} position={[-48+i*7.4,0,0]}>
+        <mesh position={[0,6.1,41.0]} castShadow><boxGeometry args={[6.4,.22,4.4]}/><meshStandardMaterial color={i%2===0?'#d8d0bf':'#b9ad97'} roughness={.68}/></mesh>
+        <mesh position={[0,5.96,43.05]}><boxGeometry args={[6.05,.08,.08]}/><meshStandardMaterial color="#6b7770" metalness={.45}/></mesh>
+      </group>)}
       <FacadeGlass position={[0, 9.15, 38.25]} width={104} height={3.2} panes={24} tint="#53666a" />
       {Array.from({ length: 15 }).map((_, i) => (
         <mesh key={i} position={[-52 + i * 7.45, 3.55, 38.65]}>
