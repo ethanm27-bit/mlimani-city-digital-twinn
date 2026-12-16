@@ -523,10 +523,10 @@ export default function App() {
       </header>
 
       <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
-      {viewMode === 'mall' && <button className={walkMode?'walk-toggle active':'walk-toggle'} onClick={()=>setWalkMode(v=>!v)}>{walkMode?'EXIT WALK':'WALK THROUGH'} <span>{walkMode?'WASD · ARROWS':'ENTER THE MALL'}</span></button>}
+      {viewMode === 'mall' && <button className={walkMode?'walk-toggle active':'walk-toggle'} onClick={()=>setWalkMode(v=>!v)}>{walkMode?'EXIT WALK':'WALK THROUGH'} <span>{walkMode?'WASD · ←→ TURN':'ENTER THE MALL'}</span></button>}
       {viewMode === 'mall' && walkMode && <div className="walk-pad">
         <button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'w'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))}>↑</button>
-        <div><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'a'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'a'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'a'}))}>←</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))}>↓</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'d'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'d'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'d'}))}>→</button></div>
+        <div><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowLeft'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowLeft'}))}>←</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))}>↓</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight'}))}>→</button></div>
       </div>}
 
       <aside className={`directory-panel ${showDirectory ? 'visible' : 'hidden'}`}>
@@ -562,7 +562,7 @@ export default function App() {
         </section>
       )}
 
-      <div className="bottom-left"><span className="north">N</span><Compass size={14}/> {walkMode && viewMode === 'mall' ? 'WASD TO MOVE · ARROWS TO TURN' : 'DRAG TO ORBIT · SCROLL TO ZOOM'}</div>
+      <div className="bottom-left"><span className="north">N</span><Compass size={14}/> {walkMode && viewMode === 'mall' ? 'WASD / ↑↓ MOVE · ←→ TURN' : 'DRAG TO ORBIT · SCROLL TO ZOOM'}</div>
       <div className="bottom-right">
         <button onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setShowDirectory(true);}}><LocateFixed size={15}/> RESET VIEW</button>
         <span className="coords">6°46' S&nbsp;&nbsp; 39°12' E</span>
