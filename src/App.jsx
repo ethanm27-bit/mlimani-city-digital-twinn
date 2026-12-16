@@ -335,17 +335,24 @@ function Site({ selected, setSelected }) {
   );
 }
 
-function Experience({ selected, setSelected }) {
+function Experience({ selected, setSelected, viewMode }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
-    const place = destinations.find(item => item.id === selected);
-    if (!place || !controls.current) return;
-    const target = place.position;
-    controls.current.target.set(target[0], 4, target[2]);
-    camera.position.set(target[0] + 112, 92, target[2] + 132);
+    if (!controls.current) return;
+    if (viewMode === 'mall') {
+      const unit = mallUnits.find(item => item.id === selected);
+      const target = unit ? [unit.x, 0, unit.z] : [0, 0, 0];
+      controls.current.target.set(target[0], 0, target[2]);
+      camera.position.set(target[0] + 26, 62, target[2] + 48);
+    } else {
+      const place = destinations.find(item => item.id === selected);
+      const target = place ? place.position : [0,0,0];
+      controls.current.target.set(target[0], 4, target[2]);
+      camera.position.set(target[0] + 112, 92, target[2] + 132);
+    }
     controls.current.update();
-  }, [selected, camera]);
+  }, [selected, camera, viewMode]);
   return (
     <>
       <color attach="background" args={['#c5d0ca']} />
@@ -353,7 +360,7 @@ function Experience({ selected, setSelected }) {
       <Sky sunPosition={[70, 80, 25]} turbidity={7} rayleigh={1.3} />
       <ambientLight intensity={1.1} />
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
-      <Site selected={selected} setSelected={setSelected} />
+      {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <OrbitControls ref={controls} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
     </>
   );
@@ -361,17 +368,19 @@ function Experience({ selected, setSelected }) {
 
 export default function App() {
   const [selected, setSelected] = useState('mall');
+  const [viewMode, setViewMode] = useState('site');
   const [query, setQuery] = useState('');
   const [showDirectory, setShowDirectory] = useState(true);
   const [intro, setIntro] = useState(true);
   const [activeTab, setActiveTab] = useState('all');
-  const selectedPlace = destinations.find(d => d.id === selected);
-  const filtered = destinations.filter(d => (activeTab === 'all' || (activeTab === 'office' ? (d.type === 'Offices' || d.zone === 'Office Park tenant record') : activeTab === 'mall' ? (d.id === 'mall' || d.zone === 'Mall tenant record') : d.id === 'conference')) && d.name.toLowerCase().includes(query.toLowerCase()));
-  const focus = (id) => { setSelected(id); setShowDirectory(false); };
+  const selectedPlace = destinations.find(d => d.id === selected) || mallUnits.find(d => d.id === selected);
+  const directoryItems = viewMode === 'mall' ? mallUnits.filter(d => d.id !== 'unit-gardens') : destinations;
+  const filtered = directoryItems.filter(d => (activeTab === 'all' || (activeTab === 'office' ? (d.type === 'Offices' || d.zone === 'Office Park tenant record') : activeTab === 'mall' ? (d.id === 'mall' || d.zone === 'Mall tenant record' || d.id.startsWith('unit-')) : d.id === 'conference')) && d.name.toLowerCase().includes(query.toLowerCase()));
+  const focus = (id) => { setSelected(id); if(id.startsWith('unit-')) setViewMode('mall'); setShowDirectory(false); };
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
-        <Experience selected={selected} setSelected={setSelected} />
+        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} />
       </Canvas>
 
       <header className="topbar">
@@ -380,10 +389,10 @@ export default function App() {
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
         <div className="top-center"><span className="live-dot" /> DIGITAL TWIN <i> / </i> EARLY ACCESS</div>
-        <button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button>
+        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setSelected('mall')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setSelected('unit-shoppers')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
-      <div className="view-tag"><span>01</span> SITE OVERVIEW <b>·</b> 3D</div>
+      <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
 
       <aside className={`directory-panel ${showDirectory ? 'visible' : 'hidden'}`}>
         <div className="panel-head">
@@ -436,7 +445,7 @@ export default function App() {
         <div className="intro-bottom"><span>ARCHITECTURE · COMMERCE · COMMUNITY</span><span>SCROLL TO EXPLORE <span className="scroll-line"/></span></div>
       </div>}
 
-      <div className="prototype-stamp"><Info size={12}/> EXTERIOR RECONSTRUCTION · INDICATIVE GEOMETRY</div>
+      <div className="prototype-stamp"><Info size={12}/> {viewMode === 'site' ? 'EXTERIOR RECONSTRUCTION · INDICATIVE GEOMETRY' : 'INTERIOR RECONSTRUCTION · FLOOR PLAN INFORMED'}</div>
     </main>
   );
 }
