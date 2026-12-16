@@ -283,6 +283,19 @@ function Site({ selected, setSelected }) {
       <ParkingArea position={[0, 0, 70]} width={100} depth={22} rows={1} />
       <ParkingArea position={[83, 0, 55]} width={54} depth={32} />
       <ParkingArea position={[-116, 0, -111]} width={64} depth={24} rows={1} />
+      {/* Office park parking court and access loop; site alignment remains indicative. */}
+      <ParkingArea position={[122, 0, 58]} width={104} depth={30} rows={2} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[119, -0.13, -6]}>
+        <planeGeometry args={[9, 145]} /><meshStandardMaterial color="#525b58" roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[120, -0.11, -82]}>
+        <planeGeometry args={[72, 5]} /><meshStandardMaterial color="#d2c9b5" roughness={1} />
+      </mesh>
+      {/* Conference arrival court */}
+      <ParkingArea position={[-115, 0, -111]} width={64} depth={24} rows={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-112, -0.12, -28]}>
+        <planeGeometry args={[58, 7]} /><meshStandardMaterial color="#d2c9b5" roughness={1} />
+      </mesh>
       <MallComplex selected={selected === 'mall'} onSelect={() => setSelected('mall')} />
       <ConferenceCentre selected={selected === 'conference'} onSelect={() => setSelected('conference')} />
       {officePositions.map((position, i) => (
@@ -302,7 +315,7 @@ function Experience({ selected, setSelected }) {
       <fog attach="fog" args={['#c5d0ca', 95, 190]} />
       <Sky sunPosition={[70, 80, 25]} turbidity={7} rayleigh={1.3} />
       <ambientLight intensity={1.1} />
-      <directionalLight position={[35, 55, 20]} intensity={2.1} castShadow shadow-mapSize={[2048, 2048]} />
+      <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       <Site selected={selected} setSelected={setSelected} />
       <OrbitControls makeDefault minDistance={18} maxDistance={290} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[12, 0, -12]} />
     </>
@@ -320,7 +333,7 @@ export default function App() {
   const focus = (id) => { setSelected(id); setShowDirectory(false); };
   return (
     <main className="app-shell">
-      <Canvas dpr={[1, 1.25]} gl={{ antialias: false, powerPreference: "low-power", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [220, 190, 250], fov: 40 }}>
+      <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [220, 190, 250], fov: 40 }}>
         <Experience selected={selected} setSelected={setSelected} />
       </Canvas>
 
