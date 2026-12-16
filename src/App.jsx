@@ -1,7 +1,6 @@
-import { useMemo, useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Html, OrbitControls, ContactShadows, Sky } from '@react-three/drei';
-import * as THREE from 'three';
+import { useMemo, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { Html, OrbitControls, Sky } from '@react-three/drei';
 import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronRight, RotateCcw, Layers3, LocateFixed } from 'lucide-react';
 
 const destinations = [
@@ -16,13 +15,11 @@ const destinations = [
 ];
 
 function Building({ position, size, color, label, selected, onClick, kind = 'block' }) {
-  const mesh = useRef();
   const [hovered, setHovered] = useState(false);
   const height = size[1];
   return (
     <group position={position}>
       <mesh
-        ref={mesh}
         position={[0, height / 2, 0]}
         castShadow receiveShadow
         onClick={(e) => { e.stopPropagation(); onClick?.(); }}
@@ -128,11 +125,7 @@ function Experience({ selected, setSelected }) {
       <Sky sunPosition={[70, 80, 25]} turbidity={7} rayleigh={1.3} />
       <ambientLight intensity={1.1} />
       <directionalLight position={[35, 55, 20]} intensity={2.1} castShadow shadow-mapSize={[2048, 2048]} />
-      <Suspense fallback={null}>
-        <Site selected={selected} setSelected={setSelected} />
-        <Environment preset="city" />
-        <ContactShadows position={[0, -0.12, 0]} opacity={0.28} scale={140} blur={2.5} far={30} />
-      </Suspense>
+      <Site selected={selected} setSelected={setSelected} />
       <OrbitControls makeDefault minDistance={18} maxDistance={135} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[5, 0, 0]} />
     </>
   );
@@ -149,7 +142,7 @@ export default function App() {
   const focus = (id) => { setSelected(id); setShowDirectory(false); };
   return (
     <main className="app-shell">
-      <Canvas shadows dpr={[1, 1.8]} camera={{ position: [82, 68, 88], fov: 42 }}>
+      <Canvas dpr={[1, 1.25]} gl={{ antialias: false, powerPreference: "low-power", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [82, 68, 88], fov: 42 }}>
         <Experience selected={selected} setSelected={setSelected} />
       </Canvas>
 
