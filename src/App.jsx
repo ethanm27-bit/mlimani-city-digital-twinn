@@ -321,6 +321,14 @@ function SiteLamp({ position }) {
   </group>;
 }
 
+function ContextBuilding({position,width=28,depth=22,height=7,roof='#8d7660',wall='#a79f8d'}) {
+  return <group position={position}>
+    <mesh position={[0,height/2,0]} castShadow><boxGeometry args={[width,height,depth]}/><meshStandardMaterial color={wall} roughness={.92}/></mesh>
+    <mesh position={[0,height+.22,0]} castShadow><boxGeometry args={[width+1,.44,depth+1]}/><meshStandardMaterial color={roof} roughness={.86}/></mesh>
+    {[-1,1].map(side=><mesh key={side} position={[side*(width/2+.015),height*.48,0]}><boxGeometry args={[.04,height*.62,depth*.48]}/><meshStandardMaterial color="#536568" roughness={.4}/></mesh>)}
+  </group>;
+}
+
 function Site({ selected, setSelected }) {
   const trees = useMemo(() => {
     const points = [
@@ -361,6 +369,14 @@ function Site({ selected, setSelected }) {
         <planeGeometry args={[8,.18]}/><meshBasicMaterial color="#e2dfd4"/>
       </mesh>)}
       {Array.from({length:13}).map((_,i)=><Tree key={'road-tree-'+i} position={[-228+i*38,0,112]} />)}
+      {/* Road crossing, kerbs and a second pedestrian verge along Sam Nujoma Road. */}
+      <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.09,101]}>
+        <planeGeometry args={[500,2.4]}/><meshStandardMaterial color="#c8beab" roughness={1}/>
+      </mesh>
+      {Array.from({length:9}).map((_,i)=><mesh key={'crossing-'+i} rotation={[-Math.PI/2,0,0]} position={[-10+i*2.5,-.035,91]}>
+        <planeGeometry args={[1.4,8]}/><meshBasicMaterial color="#e8e4d8"/>
+      </mesh>)}
+      {[-190,-125,-60,5,70,135,200].map((x,i)=><SiteLamp key={'road-lamp-'+i} position={[x,0,83]}/>)}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[48, -0.15, 8]}>
         <planeGeometry args={[240, 8]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
@@ -411,7 +427,8 @@ function Site({ selected, setSelected }) {
       <ParkedCar position={[101,.05,57]} color="#e0e0d8" rotation={Math.PI/2}/>
       <ParkedCar position={[110,.05,57]} color="#a7b4ae" rotation={Math.PI/2}/>
       <ParkedCar position={[119,.05,57]} color="#313b3c" rotation={Math.PI/2}/>
-      <ParkedCar position={[-116,.05,-110]} color="#e3e0d5" rotation={Math.PI/2}/>
+      <ParkedCar position={[-116,.05,65]} color="#e3e0d5" rotation={Math.PI/2}/>
+      {Array.from({length:6}).map((_,i)=><ParkedCar key={'conference-car-'+i} position={[-136+i*12,.05,76]} color={['#e7e5dd','#899797','#313d42','#c8b99f'][i%4]} rotation={0}/>)}
       {/* Paved pedestrian forecourt between the mall frontage and the public road. */}
       <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.075,47]}>
         <planeGeometry args={[152,18]}/><meshStandardMaterial color="#c9c0ae" roughness={.95}/>
@@ -437,6 +454,16 @@ function Site({ selected, setSelected }) {
       </mesh>)}
       {/* Office-park landscaped forecourt: low planting beds and pedestrian links. */}
       {Array.from({length:6}).map((_,i)=><group key={'office-planter'+i} position={[-238+i*15,0,39]}><mesh position={[0,.35,0]}><boxGeometry args={[7,.7,2.4]}/><meshStandardMaterial color="#9a927e"/></mesh><mesh position={[0,1.05,0]}><sphereGeometry args={[1.25,8,6]}/><meshStandardMaterial color="#647d58"/></mesh></group>)}
+      {/* Surrounding low-rise neighbourhood fabric. These are contextual placeholders,
+          not claims about the surveyed footprint or exact neighbouring buildings. */}
+      <ContextBuilding position={[-205,0,-151]} width={34} depth={24} height={6} roof="#8b7764" wall="#b4a990"/>
+      <ContextBuilding position={[-150,0,-158]} width={27} depth={21} height={5} roof="#5d7180" wall="#b8b2a3"/>
+      <ContextBuilding position={[-88,0,-151]} width={38} depth={25} height={7} roof="#9b806b" wall="#c1b69e"/>
+      <ContextBuilding position={[-18,0,-160]} width={29} depth={22} height={5.5} roof="#657b83" wall="#b8b09d"/>
+      <ContextBuilding position={[48,0,-153]} width={34} depth={24} height={6} roof="#8c725f" wall="#b7ad98"/>
+      <ContextBuilding position={[112,0,-150]} width={31} depth={26} height={7} roof="#6e7771" wall="#c0b8a6"/>
+      <ContextBuilding position={[184,0,-111]} width={30} depth={25} height={6} roof="#927a66" wall="#bcb29e"/>
+      {Array.from({length:16}).map((_,i)=><Tree key={'neighbour-tree-'+i} position={[-230+i*29,0,-128+(i%3)*8]} palm={i%5===0}/>)}
       {/* Landscaped islands and palm-lined pedestrian edges */}
       {trees.map(([x, z], i) => <Tree key={i} position={[x, 0, z]} palm={i % 4 === 0} />)}
       {Array.from({ length: 14 }).map((_, i) => <Tree key={`front-palm-${i}`} position={[-29 + i * 4.5, 0, 27]} palm />)}
