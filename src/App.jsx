@@ -153,8 +153,8 @@ function MallComplex({ selected, onSelect }) {
 }
 
 function OfficeBlock({ position, index, selected, onSelect }) {
-  const width = 36;
-  const depth = 31;
+  const width = 40;
+  const depth = 32.5;
   const height = 8.6;
   const stone = index % 2 ? '#c5b99f' : '#b7aa91';
   return (
@@ -364,6 +364,14 @@ function Site({ selected, setSelected }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-112, -0.12, -28]}>
         <planeGeometry args={[58, 7]} /><meshStandardMaterial color="#d2c9b5" roughness={1} />
       </mesh>
+      {/* Office-park arrival marker: stone sign and controlled gate, placed schematically. */}
+      <group position={[75,0,88]}>
+        <mesh position={[-9,2.1,0]} castShadow><boxGeometry args={[15,4.2,1.1]}/><meshStandardMaterial color="#b9a17d" roughness={.95}/></mesh>
+        <Html position={[-9,2.2,.62]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className="office-park-sign">MLIMANI CITY<br/>OFFICE PARK</div></Html>
+        {[-1,1].map(side=><mesh key={side} position={[side*12,1.5,0]}><boxGeometry args={[.22,3,.22]}/><meshStandardMaterial color="#9da6a0" metalness={.65} roughness={.35}/></mesh>)}
+        <mesh position={[6,2.7,0]}><boxGeometry args={[.12,5.4,.12]}/><meshStandardMaterial color="#9da6a0" metalness={.65}/></mesh>
+        <mesh position={[6,0,0]}><boxGeometry args={[.12,.12,.12]}/><meshStandardMaterial color="#9da6a0" metalness={.65}/></mesh>
+      </group>
       <MallComplex selected={selected === 'mall'} onSelect={() => setSelected('mall')} />
       <ConferenceCentre selected={selected === 'conference'} onSelect={() => setSelected('conference')} />
       {officePositions.map((position, i) => (
