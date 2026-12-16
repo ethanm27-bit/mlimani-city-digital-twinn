@@ -333,7 +333,7 @@ export default function App() {
   const focus = (id) => { setSelected(id); setShowDirectory(false); };
   return (
     <main className="app-shell">
-      <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [185, 145, 215], fov: 46 }}>
+      <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
         <Experience selected={selected} setSelected={setSelected} />
       </Canvas>
 
