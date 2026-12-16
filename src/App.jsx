@@ -94,7 +94,7 @@ function MallComplex({ selected, onSelect }) {
       </mesh>
       {[-9, -4, 1, 6].map(x => <mesh key={x} position={[x, 10.68, -1]}><boxGeometry args={[1.5, 0.12, 22]} /><meshStandardMaterial color="#80908a" metalness={0.35} roughness={0.35} /></mesh>)}
       <Html position={[0, 13, 0]} center distanceFactor={85} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>MLIMANI CITY MALL</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>MLIMANI CITY MALL</div>
       </Html>
     </group>
   );
@@ -126,7 +126,7 @@ function OfficeBlock({ position, index, selected, onSelect }) {
       <mesh position={[0, height + 0.18, 0]}><boxGeometry args={[width + 0.7, 0.36, depth + 0.7]} /><meshStandardMaterial color="#a99f89" /></mesh>
       <mesh position={[0, 0.45, depth / 2 + 0.2]}><boxGeometry args={[2.2, 0.9, 0.25]} /><meshStandardMaterial color="#344b4e" /></mesh>
       <Html position={[0, height + 1.8, 0]} center distanceFactor={78} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
       </Html>
     </group>
   );
@@ -152,7 +152,7 @@ function ConferenceCentre({ selected, onSelect }) {
       {/* Recessed high-level clerestory band */}
       <FacadeGlass position={[0, 7.15, 11.1]} width={20} height={1.15} panes={8} tint="#536b6c" />
       <Html position={[0, 10.4, 0]} center distanceFactor={80} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>CONFERENCE CENTRE</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>CONFERENCE CENTRE</div>
       </Html>
     </group>
   );
@@ -185,7 +185,7 @@ function ParkingArea({ position, width = 42, depth = 24, rows = 2 }) {
         </mesh>
       ))}
       {Array.from({ length: rows }).map((_, i) => (
-        <mesh key={\`row-\${i}\`} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.016, -depth / 2 + 4 + i * 8]}>
+        <mesh key={`row-${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.016, -depth / 2 + 4 + i * 8]}>
           <planeGeometry args={[width - 1, 0.12]} />
           <meshBasicMaterial color="#d6d2c4" />
         </mesh>
@@ -245,11 +245,11 @@ function Site({ selected, setSelected }) {
       <MallComplex selected={selected === 'mall'} onSelect={() => setSelected('mall')} />
       <ConferenceCentre selected={selected === 'conference'} onSelect={() => setSelected('conference')} />
       {officePositions.map((position, i) => (
-        <OfficeBlock key={i} position={position} index={i} selected={selected === \`office-\${i + 1}\`} onSelect={() => setSelected(\`office-\${i + 1}\`)} />
+        <OfficeBlock key={i} position={position} index={i} selected={selected === `office-${i + 1}`} onSelect={() => setSelected(`office-${i + 1}`)} />
       ))}
       {/* Landscaped islands and palm-lined pedestrian edges */}
       {trees.map(([x, z], i) => <Tree key={i} position={[x, 0, z]} palm={i % 4 === 0} />)}
-      {Array.from({ length: 14 }).map((_, i) => <Tree key={\`front-palm-\${i}\`} position={[-29 + i * 4.5, 0, 27]} palm />)}
+      {Array.from({ length: 14 }).map((_, i) => <Tree key={`front-palm-${i}`} position={[-29 + i * 4.5, 0, 27]} palm />)}
     </group>
   );
 }
