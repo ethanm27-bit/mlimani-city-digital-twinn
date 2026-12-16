@@ -521,11 +521,11 @@ function ArrivalSequence({ trigger, step, controlsRef, onComplete }) {
   return null;
 }
 
-function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalStep, arrivalPlaying, onArrivalComplete }) {
+function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalStep, arrivalPlaying, tourActive, onArrivalComplete }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
-    if (!controls.current || arrivalPlaying || (walkMode && viewMode === 'mall')) return;
+    if (!controls.current || arrivalPlaying || tourActive || (walkMode && viewMode === 'mall')) return;
     if (viewMode === 'mall') {
       const unit = mallUnits.find(item => item.id === selected);
       const target = unit ? [unit.x, 0, unit.z] : [0, 0, 0];
@@ -538,7 +538,7 @@ function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger,
       camera.position.set(target[0] + 112, 92, target[2] + 132);
     }
     controls.current.update();
-  }, [selected, camera, viewMode, walkMode, arrivalPlaying]);
+  }, [selected, camera, viewMode, walkMode, arrivalPlaying, tourActive]);
   return (
     <>
       <color attach="background" args={['#c5d0ca']} />
@@ -573,7 +573,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
-        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} arrivalTrigger={arrivalTrigger} arrivalStep={tourStep} arrivalPlaying={arrivalPlaying} onArrivalComplete={() => setArrivalPlaying(false)} />
+        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} arrivalTrigger={arrivalTrigger} arrivalStep={tourStep} arrivalPlaying={arrivalPlaying} tourActive={tourActive} onArrivalComplete={() => setArrivalPlaying(false)} />
       </Canvas>
 
       <header className="topbar">
@@ -592,7 +592,7 @@ export default function App() {
         <p>{['Start with the relationship between the mall, office park, conference centre and shared grounds.','A closer look at the main shopping building and its public-facing entrance.','The separate conference facility, presented as a distinct destination within the complex.','Six double-storey office buildings form the office park.'][tourStep]}</p>
         <div className="tour-actions">
           <button disabled={tourStep===0 || arrivalPlaying} onClick={()=>{setTourStep(v=>v-1);setArrivalPlaying(true);setArrivalTrigger(v=>v+1);}}>BACK</button>
-          <button onClick={()=>{if(tourStep===3){setTourActive(false);setArrivalPlaying(false);}else{setTourStep(v=>v+1);setArrivalPlaying(true);setArrivalTrigger(v=>v+1);}}}>{tourStep===3?'FINISH TOUR':'NEXT STOP'} <span>→</span></button>
+          <button onClick={()=>{if(tourStep===3){setSelected('office-1');setTourActive(false);setArrivalPlaying(false);}else{setTourStep(v=>v+1);setArrivalPlaying(true);setArrivalTrigger(v=>v+1);}}}>{tourStep===3?'FINISH TOUR':'NEXT STOP'} <span>→</span></button>
           <button className="tour-exit" onClick={()=>{setTourActive(false);setArrivalPlaying(false);}}>EXIT</button>
         </div>
       </section>}
