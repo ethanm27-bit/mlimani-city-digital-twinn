@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Use the classic JSX runtime deliberately: React is imported explicitly
-// in the application entry and components, avoiding an undefined React
-// identifier in browsers/build environments that do not use the automatic runtime.
+// GitHub Pages project-site path.
 export default defineConfig({
+  base: '/mlimani-city-digital-twinn/',
   plugins: [react({ jsxRuntime: 'classic' })],
   build: {
     target: 'es2020',
