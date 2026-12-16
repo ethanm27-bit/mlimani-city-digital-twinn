@@ -313,6 +313,14 @@ function ParkedCar({position=[0,0,0],color='#d8d9d5',rotation=0}) {
   </group>;
 }
 
+function SiteLamp({ position }) {
+  return <group position={position}>
+    <mesh position={[0,3.2,0]} castShadow><cylinderGeometry args={[.11,.16,6.4,8]}/><meshStandardMaterial color="#38423e" metalness={.55} roughness={.4}/></mesh>
+    <mesh position={[0,6.35,.55]}><boxGeometry args={[.22,.16,1.25]}/><meshStandardMaterial color="#38423e" metalness={.55}/></mesh>
+    <mesh position={[0,6.2,1.08]}><boxGeometry args={[.72,.16,.46]}/><meshStandardMaterial color="#e7d8ad" emissive="#d4b77b" emissiveIntensity={.22}/></mesh>
+  </group>;
+}
+
 function Site({ selected, setSelected }) {
   const trees = useMemo(() => {
     const points = [
@@ -404,8 +412,31 @@ function Site({ selected, setSelected }) {
       <ParkedCar position={[110,.05,57]} color="#a7b4ae" rotation={Math.PI/2}/>
       <ParkedCar position={[119,.05,57]} color="#313b3c" rotation={Math.PI/2}/>
       <ParkedCar position={[-116,.05,-110]} color="#e3e0d5" rotation={Math.PI/2}/>
+      {/* Paved pedestrian forecourt between the mall frontage and the public road. */}
+      <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.075,47]}>
+        <planeGeometry args={[152,18]}/><meshStandardMaterial color="#c9c0ae" roughness={.95}/>
+      </mesh>
+      {Array.from({length:19}).map((_,i)=><mesh key={'forecourt-joint-'+i} rotation={[-Math.PI/2,0,0]} position={[-72+i*8,-.06,47]}>
+        <planeGeometry args={[.12,17]}/><meshBasicMaterial color="#a9a18f"/>
+      </mesh>)}
+      {/* Planted islands soften the large parking apron. */}
+      {[-42,-14,14,42].map((x,i)=><group key={'mall-island-'+i} position={[x,0,67]}>
+        <mesh position={[0,.22,0]}><boxGeometry args={[10,.44,3.2]}/><meshStandardMaterial color="#9c927e" roughness={.95}/></mesh>
+        <mesh position={[0,1.25,0]}><sphereGeometry args={[1.35,10,8]}/><meshStandardMaterial color="#557451" roughness={1}/></mesh>
+      </group>)}
+      {/* A more lived-in parking field with varied vehicle colours. */}
+      {Array.from({length:10}).map((_,i)=><ParkedCar key={'mall-car-a-'+i} position={[-43+i*9.5,.05,58]} color={['#e5e3da','#8d9999','#303b40','#b7aa91','#d9d9d2'][i%5]} rotation={0}/>)}
+      {Array.from({length:10}).map((_,i)=><ParkedCar key={'mall-car-b-'+i} position={[-43+i*9.5,.05,77]} color={['#aeb8b3','#f0eee6','#414c50','#c6b9a3','#7c8988'][i%5]} rotation={Math.PI}/>)}
+      {Array.from({length:8}).map((_,i)=><ParkedCar key={'office-car-'+i} position={[-242+i*12,.05,62]} color={['#e7e5dd','#899797','#313d42','#c8b99f'][i%4]} rotation={0}/>)}
+      {/* Warm, human-scale lighting along the public walk and office arrival. */}
+      {[-62,-31,0,31,62].map((x,i)=><SiteLamp key={'mall-lamp-'+i} position={[x,0,51]}/>)}
+      {[-225,-190,-155].map((x,i)=><SiteLamp key={'office-lamp-'+i} position={[x,0,78]}/>)}
+      {/* Green edges make the shared grounds read as a connected campus. */}
+      {Array.from({length:18}).map((_,i)=><mesh key={'hedge-'+i} position={[-245+i*14,1,105]}>
+        <boxGeometry args={[8,2,1.8]}/><meshStandardMaterial color="#496447" roughness={1}/>
+      </mesh>)}
       {/* Office-park landscaped forecourt: low planting beds and pedestrian links. */}
-      {Array.from({length:6}).map((_,i)=><group key={'office-planter'+i} position={[84+i*15,0,39]}><mesh position={[0,.35,0]}><boxGeometry args={[7,.7,2.4]}/><meshStandardMaterial color="#9a927e"/></mesh><mesh position={[0,1.05,0]}><sphereGeometry args={[1.25,8,6]}/><meshStandardMaterial color="#647d58"/></mesh></group>)}
+      {Array.from({length:6}).map((_,i)=><group key={'office-planter'+i} position={[-238+i*15,0,39]}><mesh position={[0,.35,0]}><boxGeometry args={[7,.7,2.4]}/><meshStandardMaterial color="#9a927e"/></mesh><mesh position={[0,1.05,0]}><sphereGeometry args={[1.25,8,6]}/><meshStandardMaterial color="#647d58"/></mesh></group>)}
       {/* Landscaped islands and palm-lined pedestrian edges */}
       {trees.map(([x, z], i) => <Tree key={i} position={[x, 0, z]} palm={i % 4 === 0} />)}
       {Array.from({ length: 14 }).map((_, i) => <Tree key={`front-palm-${i}`} position={[-29 + i * 4.5, 0, 27]} palm />)}
@@ -567,7 +598,7 @@ function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger,
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <WalkControls enabled={walkMode && viewMode === 'mall'} />
       <ArrivalSequence trigger={arrivalTrigger} step={arrivalStep} controlsRef={controls} onComplete={onArrivalComplete} />
-      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault enableDamping={false} enablePan={false} rotateSpeed={0.16} zoomSpeed={0.62} minDistance={42} maxDistance={520} maxPolarAngle={1.2} minPolarAngle={0.48} target={[-82, 4, 4]} />
+      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault enableDamping dampingFactor={0.12} enablePan={false} rotateSpeed={0.38} zoomSpeed={0.78} minDistance={42} maxDistance={520} maxPolarAngle={1.2} minPolarAngle={0.48} target={[-82, 4, 4]} />
     </>
   );
 }
