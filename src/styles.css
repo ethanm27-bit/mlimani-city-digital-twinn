@@ -52,3 +52,37 @@
 .tour-actions .tour-exit{border-color:transparent;color:#aeb9b0}
 .arrival-btn{border-color:#c6a979;color:#e8d5b2}
 @media(max-width:700px){.tour-panel{bottom:66px;padding:15px 16px}.tour-panel h2{font-size:19px}.tour-panel p{font-size:11px}.tour-actions{gap:5px;margin-top:12px}.tour-actions button{padding:9px 10px;font-size:8px}}
+
+
+/* Keep drei Html labels inside the 3D layer so they cannot paint over
+   the intro, navigation, directory or error UI. */
+.app-shell{isolation:isolate}
+.scene-stage{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden}
+.scene-stage canvas{position:absolute;inset:0;z-index:0;touch-action:none}
+.topbar,.view-tag,.directory-panel,.place-card,.bottom-left,.bottom-right,
+.prototype-stamp,.walk-toggle,.walk-pad,.tour-panel{z-index:10}
+.intro-screen{z-index:30}
+@media(max-width:700px){
+  .topbar{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:9px;padding:0 12px;scrollbar-width:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .brand{flex:0 0 auto}
+  .brand strong{display:none}
+  .brand-mark{width:20px;height:20px}
+  .top-controls{flex:0 0 auto;min-width:max-content}
+  .directory-panel{top:76px;bottom:auto;left:12px;right:12px;width:auto;
+    max-height:min(68dvh,560px);min-height:0;overflow:hidden}
+  .panel-head{padding:18px 18px 14px}
+  .panel-head h1{font-size:27px;margin-top:9px}
+  .searchbox{margin:0 18px 12px;flex:0 0 42px}
+  .filter-row{padding:0 18px 12px;flex:0 0 auto;flex-wrap:wrap}
+  .results-label{padding:0 18px 9px;flex:0 0 auto}
+  .place-list{min-height:90px;overflow-y:auto;overscroll-behavior:contain}
+  .place-row{padding:11px 9px}
+  .panel-foot{padding:11px 18px;flex:0 0 auto}
+  .intro-screen{padding:0}
+  .intro-content{margin:0 22px;width:calc(100% - 44px);max-width:none}
+  .intro-title{font-size:clamp(40px,11vw,58px);overflow-wrap:anywhere}
+  .intro-content p{font-size:12px;line-height:1.65;max-width:100%;margin:20px 0 22px}
+  .intro-meta{font-size:7px;gap:8px;margin-top:28px}
+  .intro-bottom{bottom:18px}
+}
