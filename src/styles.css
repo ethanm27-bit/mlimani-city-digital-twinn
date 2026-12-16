@@ -33,3 +33,9 @@
 .walk-pad button{width:42px;height:42px;border:1px solid #c6a979;background:#172321df;color:#f2eee4;font:18px 'DM Mono',monospace;touch-action:none;user-select:none}
 .walk-pad button:active{background:#c6a979;color:#17201e}
 @media(max-width:700px){.walk-toggle{top:75px;right:12px;padding:8px 10px;font-size:8px}.walk-pad{right:14px;bottom:72px}.walk-pad button{width:39px;height:39px}.interior-wayfinding{font-size:7px}}
+
+.office-park-sign{padding:7px 9px;color:#263238;background:#c3ad88;border:1px solid #78684f;text-align:center;font:700 9px 'DM Mono',monospace;line-height:1.6;letter-spacing:.1em;white-space:nowrap}
+.anchor-sign.nmb{background:#f1eee6;color:#234e42;font-size:9px}
+.anchor-sign.bank{background:#294f42;color:#f4f1e7;font-size:9px}
+.anchor-sign.danube{background:#f4f0e5;color:#202d37;font-size:12px}
+.anchor-sign.tecno{background:#1f3f9c;color:#fff;font-size:13px}
