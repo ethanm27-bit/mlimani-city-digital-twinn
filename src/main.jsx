@@ -6,7 +6,9 @@ import './styles.css';
 function showFatalError(error) {
   const root = document.getElementById('root');
   if (!root) return;
-  const detail = error?.stack || error?.message || String(error || 'Unknown startup error');
+  const message = error?.message || String(error || 'Unknown startup error');
+  const stack = error?.stack || '';
+  const detail = stack ? `${message}\n\n${stack}` : message;
   root.innerHTML = '';
   const shell = document.createElement('main');
   shell.style.cssText = 'min-height:100vh;display:grid;place-items:center;padding:28px;box-sizing:border-box;background:#101719;color:#f3f0e8;font-family:Arial,sans-serif';
@@ -19,7 +21,7 @@ function showFatalError(error) {
   title.textContent = 'The experience could not start.';
   title.style.cssText = 'font-size:25px;font-weight:500;line-height:1.2';
   const copy = document.createElement('p');
-  copy.textContent = 'We caught a browser error instead of leaving you with a blank screen. Send this error to the developer.';
+  copy.textContent = 'The browser reported this exact error. The message appears first, followed by technical details.';
   copy.style.cssText = 'font-size:14px;line-height:1.6;color:#b8c3bb';
   const pre = document.createElement('pre');
   pre.textContent = detail;
