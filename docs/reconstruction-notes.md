@@ -18,7 +18,7 @@ This project models the Mlimani City commercial complex on Sam Nujoma Road, Dar 
 - MDS Architecture describes Phase 2 as a 10,000 m² addition to an existing 20,000 m² shopping centre, which was also refurbished.
 - The official office-park page describes six double-storey A-grade buildings and approximately 15,000 m² lettable area.
 - Turnstar's 2023 annual report describes the office park buildings as approximately 2,600 m² each and mentions 90 parking bays per building. These are owner-reported planning/lettable figures, not a surveyed footprint.
-- Turnstar's 2023 annual report describes the retail mall as approximately 29,500 m² lettable area.
+- Turnstar's 2023 annual report describes the retail mall as approximately 29,500 m² lettable area. Its 2024 annual report lists 27,645 m² GLA. The mall's official About page gives approximately 30,000 m². These are not necessarily identical measurement bases or reporting periods; do not force them into one supposedly exact footprint.
 - Turnstar's 2022 annual report describes the conference centre as approximately 5,000 m², divisible into six halls.
 - The TPS venue page describes six halls, breakout rooms, VIP area, barbecue area and parking.
 
@@ -35,6 +35,7 @@ This project models the Mlimani City commercial complex on Sam Nujoma Road, Dar 
 - MDS Architecture, Mlimani City Mall Phase 2: https://www.mdsarch.co.za/portfolio-items/mlimani-city-mall-phase-2/
 - MDS Architecture, Conference Centre & Offices Phase 2: https://www.mdsarch.co.za/portfolio-items/mlimani-city-conference-centre-offices-phase-2/
 - Turnstar Holdings Annual Report 2023: https://turnstar.co.bw/wp-content/uploads/2023/07/Turnstar-Annual-Report-2023.pdf
+- Turnstar Holdings Annual Report 2024: https://apis.bse.co.bw/storage/disclosures/08/2025/4915.pdf
 - Turnstar Holdings Annual Report 2022: https://turnstar.co.bw/wp-content/uploads/2022/08/Turnstar-Annual-Report-2022_20220705.pdf
 - TPS conference venue layout and facilities: https://tps.pat.or.tz/venue
 
