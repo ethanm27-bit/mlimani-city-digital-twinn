@@ -1,17 +1,26 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1115" />
-    <meta name="description" content="An interactive digital twin prototype of Mlimani City, Dar es Salaam." />
-    <title>Mlimani City — Digital Twin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a1115" />
+<meta name="description" content="An interactive digital twin prototype of Mlimani City, Dar es Salaam." />
+<title>Mlimani City — Digital Twin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%;background:#101719;color:#f3f0e8;font-family:Arial,sans-serif}
+.boot-fallback{min-height:100vh;display:grid;place-items:center;padding:28px;box-sizing:border-box;text-align:center}
+.boot-fallback section{max-width:420px}
+.boot-fallback small{font:10px monospace;letter-spacing:.16em;color:#c6a979}
+.boot-fallback h1{font-size:28px;font-weight:500}
+.boot-fallback p{color:#aebbb1;line-height:1.7;font-size:14px}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot-fallback"><section><small>MLIMANI CITY · DIGITAL TWIN</small><h1>Preparing the experience…</h1><p>If this message stays on screen, the application script did not start. Refresh once; if it persists, the deployment needs attention.</p></section></div></div>
+<noscript>JavaScript is required to run this interactive experience.</noscript>
+<script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
