@@ -6,13 +6,13 @@ import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronR
 
 const destinations = [
   { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'The principal retail building at the heart of the complex.', zone: 'Mall', position: [0, 0, 0], icon: 'retail' },
-  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A dedicated venue for conferences, meetings and events.', zone: 'Conference', position: [-25, 0, -30], icon: 'events' },
-  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [29, 0, -34], icon: 'office' },
-  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [47, 0, -34], icon: 'office' },
-  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [29, 0, -17], icon: 'office' },
-  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [47, 0, -17], icon: 'office' },
-  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [29, 0, 0], icon: 'office' },
-  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [47, 0, 0], icon: 'office' },
+  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A dedicated venue for conferences, meetings and events.', zone: 'Conference', position: [-112, 0, -64], icon: 'events' },
+  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office' },
+  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office' },
+  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office' },
+  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, -17], icon: 'office' },
+  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, 24], icon: 'office' },
+  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, 24], icon: 'office' },
 ];
 
 function FacadeGlass({ position, width, height, depth = 0.12, panes = 8, tint = '#39545a' }) {
@@ -246,43 +246,43 @@ function Site({ selected, setSelected }) {
     return points;
   }, []);
   const officePositions = [
-    [29, 0, -34], [47, 0, -34],
-    [29, 0, -17], [47, 0, -17],
-    [29, 0, 0], [47, 0, 0]
+    [95, 0, -58], [140, 0, -58],
+    [95, 0, -17], [140, 0, -17],
+    [95, 0, 24], [140, 0, 24]
   ];
   return (
     <group>
       {/* Landscape/site ground. Circulation is indicative, not surveyed. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]} receiveShadow>
-        <planeGeometry args={[160, 132]} />
+        <planeGeometry args={[360, 280]} />
         <meshStandardMaterial color="#52634f" roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.23, 0]}>
-        <planeGeometry args={[140, 112]} />
+        <planeGeometry args={[340, 260]} />
         <meshStandardMaterial color="#b6b09e" roughness={1} />
       </mesh>
       {/* Main access road and internal drives */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, 47]}>
-        <planeGeometry args={[160, 10]} /><meshStandardMaterial color="#444e4e" roughness={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, 91]}>
+        <planeGeometry args={[360, 14]} /><meshStandardMaterial color="#444e4e" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-5, -0.15, 8]}>
-        <planeGeometry args={[120, 7]} /><meshStandardMaterial color="#59615e" roughness={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[48, -0.15, 8]}>
+        <planeGeometry args={[240, 8]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[8, -0.145, -8]}>
-        <planeGeometry args={[8, 84]} /><meshStandardMaterial color="#59615e" roughness={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[75, -0.145, -5]}>
+        <planeGeometry args={[9, 170]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-30, -0.14, -11]}>
-        <planeGeometry args={[8, 54]} /><meshStandardMaterial color="#59615e" roughness={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-75, -0.14, -11]}>
+        <planeGeometry args={[9, 120]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
       {/* Pedestrian promenades */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 25]}>
-        <planeGeometry args={[85, 5]} /><meshStandardMaterial color="#d4cbb8" roughness={1} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 51]}>
+        <planeGeometry args={[130, 6]} /><meshStandardMaterial color="#d4cbb8" roughness={1} />
       </mesh>
       {/* Parking fields around retail and conference destinations */}
-      <ParkingArea position={[-37, 0, 17]} width={38} depth={25} />
-      <ParkingArea position={[4, 0, 36]} width={50} depth={17} rows={1} />
-      <ParkingArea position={[50, 0, 18]} width={31} depth={22} />
-      <ParkingArea position={[-39, 0, -47]} width={31} depth={13} rows={1} />
+      <ParkingArea position={[-77, 0, 53]} width={72} depth={34} />
+      <ParkingArea position={[0, 0, 70]} width={100} depth={22} rows={1} />
+      <ParkingArea position={[83, 0, 55]} width={54} depth={32} />
+      <ParkingArea position={[-116, 0, -111]} width={64} depth={24} rows={1} />
       <MallComplex selected={selected === 'mall'} onSelect={() => setSelected('mall')} />
       <ConferenceCentre selected={selected === 'conference'} onSelect={() => setSelected('conference')} />
       {officePositions.map((position, i) => (
@@ -304,7 +304,7 @@ function Experience({ selected, setSelected }) {
       <ambientLight intensity={1.1} />
       <directionalLight position={[35, 55, 20]} intensity={2.1} castShadow shadow-mapSize={[2048, 2048]} />
       <Site selected={selected} setSelected={setSelected} />
-      <OrbitControls makeDefault minDistance={18} maxDistance={135} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 0, 0]} />
+      <OrbitControls makeDefault minDistance={18} maxDistance={290} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[12, 0, -12]} />
     </>
   );
 }
@@ -320,7 +320,7 @@ export default function App() {
   const focus = (id) => { setSelected(id); setShowDirectory(false); };
   return (
     <main className="app-shell">
-      <Canvas dpr={[1, 1.25]} gl={{ antialias: false, powerPreference: "low-power", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [112, 94, 126], fov: 42 }}>
+      <Canvas dpr={[1, 1.25]} gl={{ antialias: false, powerPreference: "low-power", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [220, 190, 250], fov: 40 }}>
         <Experience selected={selected} setSelected={setSelected} />
       </Canvas>
 
@@ -351,7 +351,7 @@ export default function App() {
             <span className="place-copy"><strong>{d.name}</strong><small>{d.zone} · {d.type}</small></span><ChevronRight size={16}/>
           </button>)}
         </div>
-        <div className="panel-foot"><span className="foot-dot"/> SITE MODEL · EXTERIOR STUDY 0.2</div>
+        <div className="panel-foot"><span className="foot-dot"/> SITE MODEL · EXTERIOR STUDY 0.3</div>
       </aside>
 
       {selectedPlace && !showDirectory && (
