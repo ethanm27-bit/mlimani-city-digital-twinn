@@ -411,11 +411,12 @@ function MallInterior({selected,setSelected}) {
     {Array.from({length:32}).map((_,i)=><mesh key={'tile-'+i} rotation={[-Math.PI/2,0,0]} position={[-155+i*10,-.09,0]}><planeGeometry args={[.12,17]}/><meshBasicMaterial color="#b8b4a8"/></mesh>)}
     {mallUnits.map(unit=>{
       const active=selected===unit.id;
+      const front=unit.z<0?1:-1;
       return <group key={unit.id} position={[unit.x,0,unit.z]}>
         <mesh position={[0,2.2,0]} castShadow receiveShadow onClick={()=>setSelected(unit.id)}><boxGeometry args={[unit.w,4.4,unit.d]}/><meshStandardMaterial color={active?'#d6b77f':unit.color} roughness={.78}/></mesh>
         <mesh position={[0,4.45,0]}><boxGeometry args={[unit.w+.5,.22,unit.d+.5]}/><meshStandardMaterial color="#f2efe7"/></mesh>
-        <mesh position={[0,2.05,unit.d/2+.09]}><boxGeometry args={[Math.max(3,unit.w-1),3.5,.12]}/><meshStandardMaterial color="#35535a" metalness={.3} roughness={.25}/></mesh>
-        {Array.from({length:Math.max(2,Math.floor(unit.w/4))}).map((_,j)=><mesh key={j} position={[-unit.w/2+2+j*4,2.05,unit.d/2+.17]}><boxGeometry args={[.07,3.5,.06]}/><meshStandardMaterial color="#b7ae9a"/></mesh>)}
+        <mesh position={[0,2.05,front*(unit.d/2+.09)]}><boxGeometry args={[Math.max(3,unit.w-1),3.5,.12]}/><meshStandardMaterial color="#35535a" metalness={.3} roughness={.25}/></mesh>
+        {Array.from({length:Math.max(2,Math.floor(unit.w/4))}).map((_,j)=><mesh key={j} position={[-unit.w/2+2+j*4,2.05,front*(unit.d/2+.17)]}><boxGeometry args={[.07,3.5,.06]}/><meshStandardMaterial color="#b7ae9a"/></mesh>)}
         <Html position={[0,5.7,0]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className={active?'mall-unit-label active':'mall-unit-label'}>{unit.name}</div></Html>
       </group>;
     })}
@@ -442,7 +443,7 @@ function WalkControls({enabled}) {
     window.addEventListener('keyup',up);
     return ()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};
   },[enabled]);
-  useEffect(()=>{if(enabled){camera.position.set(0,1.68,42);yaw.current=0;camera.rotation.set(0,0,0);}},[enabled,camera]);
+  useEffect(()=>{if(enabled){camera.position.set(-150,1.68,0);yaw.current=-Math.PI/2;camera.rotation.set(0,yaw.current,0);}},[enabled,camera]);
   useFrame((_,delta)=>{
     if(!enabled)return;
     const k=keys.current;
@@ -466,7 +467,7 @@ function Experience({ selected, setSelected, viewMode, walkMode }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
-    if (!controls.current) return;
+    if (!controls.current || (walkMode && viewMode === 'mall')) return;
     if (viewMode === 'mall') {
       const unit = mallUnits.find(item => item.id === selected);
       const target = unit ? [unit.x, 0, unit.z] : [0, 0, 0];
@@ -479,7 +480,7 @@ function Experience({ selected, setSelected, viewMode, walkMode }) {
       camera.position.set(target[0] + 112, 92, target[2] + 132);
     }
     controls.current.update();
-  }, [selected, camera, viewMode]);
+  }, [selected, camera, viewMode, walkMode]);
   return (
     <>
       <color attach="background" args={['#c5d0ca']} />
