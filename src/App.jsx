@@ -108,7 +108,7 @@ function MallComplex({ selected, onSelect }) {
       <mesh position={[35, 13.5, -18]} castShadow><boxGeometry args={[20, 1.8, 17]} /><meshStandardMaterial color="#b9b4a7" roughness={0.9} /></mesh>
       <mesh position={[-31, 13.2, -12]}><boxGeometry args={[22, 1.1, 11]} /><meshStandardMaterial color="#c4c0b3" roughness={0.9} /></mesh>
       <Html position={[0, 16.2, 0]} center distanceFactor={115} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>SHOPPING MALL</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>SHOPPING MALL</div>
       </Html>
     </group>
   );
@@ -153,7 +153,7 @@ function OfficeBlock({ position, index, selected, onSelect }) {
         <meshStandardMaterial color="#293c40" />
       </mesh>
       <Html position={[0, height + 2.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
       </Html>
     </group>
   );
@@ -193,7 +193,7 @@ function ConferenceCentre({ selected, onSelect }) {
       </mesh>
       {[-12, -6, 6, 12].map(x => <mesh key={x} position={[x, 3.4, 35.1]}><boxGeometry args={[0.38, 6.8, 0.38]} /><meshStandardMaterial color="#e2ddd0" /></mesh>)}
       <Html position={[0, 12.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
-        <div className={\`scene-label \${selected ? 'active' : ''}\`}>CONFERENCE CENTRE</div>
+        <div className={`scene-label ${selected ? 'active' : ''}`}>CONFERENCE CENTRE</div>
       </Html>
     </group>
   );
