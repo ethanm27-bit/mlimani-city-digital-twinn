@@ -421,7 +421,7 @@ export default function App() {
           <p>{selectedPlace.detail}</p>
           {selectedPlace.facts && <ul className="fact-list">{selectedPlace.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>}
           <span className="card-note">SITE POSITION · INDICATIVE, NOT SURVEYED</span>
-          {selectedPlace.id === 'mall' && <a className="source-link" href="https://www.mlimanicity.co.tz/floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL MALL FLOOR PLAN ↗</a>}
+          {selectedPlace.id === 'mall' && <a className="source-link" href="https://www.mlimanicity.co.tz/mall_floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL MALL FLOOR PLAN ↗</a>}
           {selectedPlace.id === 'conference' && <a className="source-link" href="https://www.mlimanicity.co.tz/conference_floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL CONFERENCE FLOOR PLAN ↗</a>}
           {selectedPlace.id.startsWith('tenant-') && <a className="source-link" href="https://apis.bse.co.bw/storage/disclosures/07/2023/3971.pdf" target="_blank" rel="noreferrer">VIEW TURNSTAR 2023 ANNUAL REPORT ↗</a>}
         </section>
