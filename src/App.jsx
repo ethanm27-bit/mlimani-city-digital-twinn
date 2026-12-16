@@ -4,6 +4,7 @@ import { useThree, useFrame } from '@react-three/fiber';
 import { Canvas } from '@react-three/fiber';
 import { Html, OrbitControls, Sky } from '@react-three/drei';
 import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronRight, RotateCcw, Layers3, LocateFixed } from 'lucide-react';
+import { Vector3 } from 'three';
 
 const destinations = [
   { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'Tanzania’s first indoor air-conditioned shopping mall, opened in November 2006. The official site describes approximately 30,000 m² of retail space.', zone: 'Mall', position: [0, 0, 0], icon: 'retail', facts: ['Approx. 30,000 m² (official property information)', 'Opened November 2006', 'MDS Architecture documents a 10,000 m² Phase 2 addition to an existing 20,000 m² centre', 'Single-storey massing in this model is indicative, not a measured footprint'] },
@@ -484,11 +485,40 @@ function WalkControls({enabled}) {
   return null;
 }
 
-function Experience({ selected, setSelected, viewMode, walkMode }) {
+
+function ArrivalSequence({ trigger, controlsRef, onComplete }) {
+  const { camera } = useThree();
+  const flight = useRef(null);
+  useEffect(() => {
+    if (!trigger || !controlsRef.current) return;
+    flight.current = {
+      elapsed: 0, duration: 6.5,
+      fromPosition: camera.position.clone(),
+      toPosition: new Vector3(164, 104, 148),
+      fromTarget: controlsRef.current.target.clone(),
+      toTarget: new Vector3(0, 4, 0)
+    };
+  }, [trigger, camera, controlsRef]);
+  useFrame((_, delta) => {
+    const f = flight.current;
+    const controls = controlsRef.current;
+    if (!f || !controls) return;
+    f.elapsed = Math.min(f.elapsed + delta, f.duration);
+    const p = f.elapsed / f.duration;
+    const eased = p * p * (3 - 2 * p);
+    camera.position.lerpVectors(f.fromPosition, f.toPosition, eased);
+    controls.target.lerpVectors(f.fromTarget, f.toTarget, eased);
+    controls.update();
+    if (p >= 1) { flight.current = null; onComplete(); }
+  });
+  return null;
+}
+
+function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalPlaying, onArrivalComplete }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
-    if (!controls.current || (walkMode && viewMode === 'mall')) return;
+    if (!controls.current || arrivalPlaying || (walkMode && viewMode === 'mall')) return;
     if (viewMode === 'mall') {
       const unit = mallUnits.find(item => item.id === selected);
       const target = unit ? [unit.x, 0, unit.z] : [0, 0, 0];
@@ -501,7 +531,7 @@ function Experience({ selected, setSelected, viewMode, walkMode }) {
       camera.position.set(target[0] + 112, 92, target[2] + 132);
     }
     controls.current.update();
-  }, [selected, camera, viewMode, walkMode]);
+  }, [selected, camera, viewMode, walkMode, arrivalPlaying]);
   return (
     <>
       <color attach="background" args={['#c5d0ca']} />
@@ -511,7 +541,8 @@ function Experience({ selected, setSelected, viewMode, walkMode }) {
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <WalkControls enabled={walkMode && viewMode === 'mall'} />
-      <OrbitControls ref={controls} enabled={!walkMode || viewMode !== 'mall'} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
+      <ArrivalSequence trigger={arrivalTrigger} controlsRef={controls} onComplete={onArrivalComplete} />
+      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
     </>
   );
 }
@@ -523,6 +554,8 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [showDirectory, setShowDirectory] = useState(true);
   const [intro, setIntro] = useState(true);
+  const [arrivalTrigger, setArrivalTrigger] = useState(0);
+  const [arrivalPlaying, setArrivalPlaying] = useState(false);
   const [activeTab, setActiveTab] = useState('all');
   const selectedPlace = (() => { const found = destinations.find(d => d.id === selected) || mallUnits.find(d => d.id === selected); return found?.id.startsWith('unit-') ? {...found, zone:'Mall interior prototype', detail:'This destination is represented as a wayfinding placeholder in the interior reconstruction. Its exact unit position and dimensions have not been verified against a dimensioned architectural plan.', facts:['Unit identity may be supported by dated owner or property references','Position, dimensions and adjacency are schematic placeholders','Current occupancy and exact unit number have not been independently confirmed']} : found; })();
   const directoryItems = viewMode === 'mall' ? mallUnits.filter(d => d.id !== 'unit-gardens') : destinations;
@@ -531,7 +564,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
-        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} />
+        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} arrivalTrigger={arrivalTrigger} arrivalPlaying={arrivalPlaying} onArrivalComplete={() => setArrivalPlaying(false)} />
       </Canvas>
 
       <header className="topbar">
@@ -540,7 +573,7 @@ export default function App() {
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
         <div className="top-center"><span className="live-dot" /> INTERACTIVE RECONSTRUCTION <i> / </i> EARLY ACCESS</div>
-        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setWalkMode(false);setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
+        <div className="top-controls"><button className="mode-btn arrival-btn" onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setShowDirectory(false);setArrivalPlaying(true);setArrivalTrigger(v => v + 1);}}>THE ARRIVAL</button><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setWalkMode(false);setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
       <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
