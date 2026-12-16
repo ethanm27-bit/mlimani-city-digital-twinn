@@ -8,9 +8,9 @@ import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronR
 const destinations = [
   { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'Tanzania’s first indoor air-conditioned shopping mall, opened in November 2006. The official site describes approximately 30,000 m² of retail space.', zone: 'Mall', position: [0, 0, 0], icon: 'retail', facts: ['Approx. 30,000 m² (official property information)', 'Opened November 2006', 'MDS Architecture documents a 10,000 m² Phase 2 addition to an existing 20,000 m² centre', 'Single-storey massing in this model is indicative, not a measured footprint'] },
   { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A separate conference and events facility within the Mlimani City complex. The public site provides dedicated venue and floor-plan information.', zone: 'Conference', position: [-112, 0, -64], icon: 'events', facts: ['Dedicated conference halls and meeting facilities', 'Separate facility from the retail mall', 'Exact external dimensions are not publicly verified'] },
-  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office', facts: ['Six double-storey buildings across the office park', 'Approximately 15,000 m² lettable office space in total', 'Building-level tenant allocation is not mapped without a verified current plan'] },
-  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
-  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office', facts: ['Six double-storey A-grade buildings', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'The official office-park page gives approximately 15,000 m² total lettable space', 'Exact footprints, orientation and tenant allocation remain unverified'] },
+  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
+  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
   { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -17], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
   { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
   { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
@@ -88,12 +88,19 @@ function MallComplex({ selected, onSelect }) {
           <meshStandardMaterial color={i % 3 === 0 ? stone : warmStone} roughness={0.9} />
         </mesh>
       ))}
-      {/* Entrance identity and adjoining anchor-store signage, based on supplied facade photographs. */}
-      <group position={[34, 0, 39.45]}>
-        <mesh position={[0, 9.4, 0]}><boxGeometry args={[26, 2.5, 1.1]}/><meshStandardMaterial color="#1c262a" roughness={.55}/></mesh>
-        <Html position={[0,9.4,.7]} center distanceFactor={95} style={{pointerEvents:'none'}}><div className="anchor-sign cinema">CENTURY CINEMAX</div></Html>
-        <mesh position={[0, 4.4, .05]}><boxGeometry args={[22, 2.6, 1.2]}/><meshStandardMaterial color="#555b59" roughness={.65}/></mesh>
-        <Html position={[0,4.4,.75]} center distanceFactor={95} style={{pointerEvents:'none'}}><div className="anchor-sign kfc">KFC · RESTAURANT</div></Html>
+      {/* Actual retail names visible in Turnstar's Mlimani entrance photographs.
+          The sign order is a visual reference, not a verified unit schedule. */}
+      <group position={[-34,0,39.45]}>
+        <mesh position={[0,5.8,0]}><boxGeometry args={[24,10.8,1.1]}/><meshStandardMaterial color="#f0eee7" roughness={.82}/></mesh>
+        <mesh position={[0,3.2,.62]}><boxGeometry args={[21,5.4,.12]}/><meshStandardMaterial color="#304a50" metalness={.28} roughness={.24}/></mesh>
+        <Html position={[0,7.9,.72]} center distanceFactor={100} style={{pointerEvents:'none'}}><div className="anchor-sign nmb">NMB · S.H.AMON</div></Html>
+        <Html position={[0,5.6,.72]} center distanceFactor={100} style={{pointerEvents:'none'}}><div className="anchor-sign bank">BANKING</div></Html>
+      </group>
+      <group position={[38,0,39.45]}>
+        <mesh position={[0,5.8,0]}><boxGeometry args={[35,10.8,1.1]}/><meshStandardMaterial color="#f0eee7" roughness={.82}/></mesh>
+        <mesh position={[0,3.2,.62]}><boxGeometry args={[32,5.4,.12]}/><meshStandardMaterial color="#304a50" metalness={.28} roughness={.24}/></mesh>
+        <Html position={[0,8.0,.72]} center distanceFactor={100} style={{pointerEvents:'none'}}><div className="anchor-sign danube">DANUBE HOME</div></Html>
+        <Html position={[0,5.5,.72]} center distanceFactor={100} style={{pointerEvents:'none'}}><div className="anchor-sign tecno">TECNO</div></Html>
       </group>
       {/* Textured stone-clad retail piers and dark sign fascia */}
       {[-48, -24, 24, 48].map(x => (
@@ -127,13 +134,10 @@ function MallComplex({ selected, onSelect }) {
         </mesh>
       ))}
       {[-9, 9].map(x => <mesh key={x} position={[x, 3.8, 41.9]}><cylinderGeometry args={[0.48, 0.48, 7.4, 20]} /><meshStandardMaterial color="#9da4a1" metalness={0.62} roughness={0.28} /></mesh>)}
-      {/* Shop signage bands, varied in colour and width; no tenant names invented */}
-      {Array.from({ length: 11 }).map((_, i) => (
-        <group key={i} position={[-47 + i * 9.4, 6.35, 39.15]}>
-          <mesh><boxGeometry args={[6.7, 0.82, 0.18]} /><meshStandardMaterial color={['#35494c','#695b48','#4c5a56','#77705f'][i % 4]} roughness={0.65} /></mesh>
-          <mesh position={[0, -1.5, 0.04]}><boxGeometry args={[6.7, 0.12, 0.22]} /><meshStandardMaterial color="#d5c9b0" /></mesh>
-        </group>
-      ))}
+      {/* Central roofline lattice and projecting entrance canopy visible in the owner's facade photographs. */}
+      {Array.from({length:13}).map((_,i)=><mesh key={'roof-lattice'+i} position={[-10+i*1.7,13.25,40.5]}><boxGeometry args={[.1,.16,8.5]}/><meshStandardMaterial color="#aab0aa" metalness={.7} roughness={.3}/></mesh>)}
+      <mesh position={[0,13.25,36.4]}><boxGeometry args={[22,.16,.16]}/><meshStandardMaterial color="#aab0aa" metalness={.7} roughness={.3}/></mesh>
+      <mesh position={[0,13.25,44.6]}><boxGeometry args={[22,.16,.16]}/><meshStandardMaterial color="#aab0aa" metalness={.7} roughness={.3}/></mesh>
       {/* Side elevations retain continuous glazing and stone end walls */}
       <FacadeGlass position={[58.2, 3.25, 0]} width={67} height={4.8} panes={18} tint="#3b5559" />
       <FacadeGlass position={[-58.2, 3.25, 0]} width={67} height={4.8} panes={18} tint="#3b5559" />
