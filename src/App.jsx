@@ -1,18 +1,19 @@
 import React from 'react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useThree } from '@react-three/fiber';
 import { Canvas } from '@react-three/fiber';
 import { Html, OrbitControls, Sky } from '@react-three/drei';
 import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronRight, RotateCcw, Layers3, LocateFixed } from 'lucide-react';
 
 const destinations = [
-  { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'The principal retail building at the heart of the complex.', zone: 'Mall', position: [0, 0, 0], icon: 'retail' },
-  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A dedicated venue for conferences, meetings and events.', zone: 'Conference', position: [-112, 0, -64], icon: 'events' },
-  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office' },
-  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office' },
-  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office' },
-  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, -17], icon: 'office' },
-  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [95, 0, 24], icon: 'office' },
-  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey office buildings in the office park.', zone: 'Office Park', position: [140, 0, 24], icon: 'office' },
+  { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'Tanzania’s first indoor air-conditioned shopping mall, opened in November 2006. The official site describes approximately 30,000 m² of retail space.', zone: 'Mall', position: [0, 0, 0], icon: 'retail', facts: ['Approx. 30,000 m² (official property information)', 'Opened November 2006', 'Single-storey retail massing shown as an indicative reconstruction'] },
+  { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A separate conference and events facility within the Mlimani City complex. The public site provides dedicated venue and floor-plan information.', zone: 'Conference', position: [-112, 0, -64], icon: 'events', facts: ['Dedicated conference halls and meeting facilities', 'Separate facility from the retail mall', 'Exact external dimensions are not publicly verified'] },
+  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office', facts: ['Six double-storey buildings across the office park', 'Approximately 15,000 m² lettable office space in total', 'Building-level tenant allocation is not mapped without a verified current plan'] },
+  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -17], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
 ];
 
 function FacadeGlass({ position, width, height, depth = 0.12, panes = 8, tint = '#39545a' }) {
@@ -309,6 +310,16 @@ function Site({ selected, setSelected }) {
 }
 
 function Experience({ selected, setSelected }) {
+  const controls = useRef(null);
+  const { camera } = useThree();
+  useEffect(() => {
+    const place = destinations.find(item => item.id === selected);
+    if (!place || !controls.current) return;
+    const target = place.position;
+    controls.current.target.set(target[0], 4, target[2]);
+    camera.position.set(target[0] + 112, 92, target[2] + 132);
+    controls.current.update();
+  }, [selected, camera]);
   return (
     <>
       <color attach="background" args={['#c5d0ca']} />
@@ -317,7 +328,7 @@ function Experience({ selected, setSelected }) {
       <ambientLight intensity={1.1} />
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       <Site selected={selected} setSelected={setSelected} />
-      <OrbitControls makeDefault minDistance={28} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 0, 0]} />
+      <OrbitControls ref={controls} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
     </>
   );
 }
@@ -364,7 +375,7 @@ export default function App() {
             <span className="place-copy"><strong>{d.name}</strong><small>{d.zone} · {d.type}</small></span><ChevronRight size={16}/>
           </button>)}
         </div>
-        <div className="panel-foot"><span className="foot-dot"/> SITE MODEL · EXTERIOR STUDY 0.3</div>
+        <div className="panel-foot"><span className="foot-dot"/> PUBLIC-SOURCE RECONSTRUCTION · GEOMETRY INDICATIVE</div>
       </aside>
 
       {selectedPlace && !showDirectory && (
@@ -373,7 +384,10 @@ export default function App() {
           <div className="eyebrow">{selectedPlace.zone}</div>
           <h2>{selectedPlace.name}</h2>
           <p>{selectedPlace.detail}</p>
-          <span className="card-note">LOCATION MARKER · APPROXIMATE</span>
+          {selectedPlace.facts && <ul className="fact-list">{selectedPlace.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>}
+          <span className="card-note">SITE POSITION · INDICATIVE, NOT SURVEYED</span>
+          {selectedPlace.id === 'mall' && <a className="source-link" href="https://www.mlimanicity.co.tz/floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL MALL FLOOR PLAN ↗</a>}
+          {selectedPlace.id === 'conference' && <a className="source-link" href="https://www.mlimanicity.co.tz/conference_floorplan" target="_blank" rel="noreferrer">OPEN OFFICIAL CONFERENCE FLOOR PLAN ↗</a>}
         </section>
       )}
 
