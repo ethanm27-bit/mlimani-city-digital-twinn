@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useThree } from '@react-three/fiber';
+import { useThree, useFrame } from '@react-three/fiber';
 import { Canvas } from '@react-three/fiber';
 import { Html, OrbitControls, Sky } from '@react-three/drei';
 import { Search, Compass, MapPin, Building2, Utensils, Ticket, Info, X, ChevronRight, RotateCcw, Layers3, LocateFixed } from 'lucide-react';
@@ -429,7 +429,39 @@ function MallInterior({selected,setSelected}) {
   </group>;
 }
 
-function Experience({ selected, setSelected, viewMode }) {
+
+function WalkControls({enabled}) {
+  const {camera}=useThree();
+  const keys=useRef({});
+  const yaw=useRef(0);
+  useEffect(()=>{
+    const down=e=>{if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){keys.current[e.key.toLowerCase()]=true;e.preventDefault();}};
+    const up=e=>{keys.current[e.key.toLowerCase()]=false;};
+    window.addEventListener('keydown',down);
+    window.addEventListener('keyup',up);
+    return ()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};
+  },[]);
+  useEffect(()=>{if(enabled){camera.position.set(0,1.68,42);yaw.current=0;camera.rotation.set(0,0,0);}},[enabled,camera]);
+  useFrame((_,delta)=>{
+    if(!enabled)return;
+    const k=keys.current;
+    const turn=(k.arrowleft?-1:0)+(k.arrowright?1:0);
+    yaw.current-=turn*delta*1.45;
+    camera.rotation.set(0,yaw.current,0);
+    const forward=(k.w||k.arrowup?1:0)-(k.s||k.arrowdown?1:0);
+    const side=(k.d?1:0)-(k.a?1:0);
+    if(!forward&&!side)return;
+    const speed=delta*13;
+    const fx=-Math.sin(yaw.current),fz=-Math.cos(yaw.current);
+    const rx=Math.cos(yaw.current),rz=-Math.sin(yaw.current);
+    camera.position.x=Math.max(-165,Math.min(165,camera.position.x+(fx*forward+rx*side)*speed));
+    camera.position.z=Math.max(-48,Math.min(48,camera.position.z+(fz*forward+rz*side)*speed));
+    camera.position.y=1.68;
+  });
+  return null;
+}
+
+function Experience({ selected, setSelected, viewMode, walkMode }) {
   const controls = useRef(null);
   const { camera } = useThree();
   useEffect(() => {
@@ -455,7 +487,8 @@ function Experience({ selected, setSelected, viewMode }) {
       <ambientLight intensity={1.1} />
       <directionalLight position={[80, 110, 55]} intensity={2.0} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-240} shadow-camera-right={240} shadow-camera-top={220} shadow-camera-bottom={-220} />
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
-      <OrbitControls ref={controls} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
+      <WalkControls enabled={walkMode && viewMode === 'mall'} />
+      <OrbitControls ref={controls} enabled={!walkMode || viewMode !== 'mall'} makeDefault minDistance={24} maxDistance={420} maxPolarAngle={Math.PI / 2.08} minPolarAngle={0.18} target={[0, 4, 0]} />
     </>
   );
 }
@@ -463,6 +496,7 @@ function Experience({ selected, setSelected, viewMode }) {
 export default function App() {
   const [selected, setSelected] = useState('mall');
   const [viewMode, setViewMode] = useState('site');
+  const [walkMode, setWalkMode] = useState(false);
   const [query, setQuery] = useState('');
   const [showDirectory, setShowDirectory] = useState(true);
   const [intro, setIntro] = useState(true);
@@ -470,11 +504,11 @@ export default function App() {
   const selectedPlace = (() => { const found = destinations.find(d => d.id === selected) || mallUnits.find(d => d.id === selected); return found?.id.startsWith('unit-') ? {...found, zone:'Mall floor plan', detail:'Mapped from the floor plan you supplied. Its relative position is reconstructed; exact dimensions and current occupancy are not verified.', facts:['Unit identity and relative arrangement transcribed from the supplied mall plan','Unit size and position are schematic, not measured','Current tenant status has not been independently confirmed']} : found; })();
   const directoryItems = viewMode === 'mall' ? mallUnits.filter(d => d.id !== 'unit-gardens') : destinations;
   const filtered = directoryItems.filter(d => (activeTab === 'all' || (activeTab === 'office' ? (d.type === 'Offices' || d.zone === 'Office Park tenant record') : activeTab === 'mall' ? (d.id === 'mall' || d.zone === 'Mall tenant record' || d.id.startsWith('unit-')) : d.id === 'conference')) && d.name.toLowerCase().includes(query.toLowerCase()));
-  const focus = (id) => { setSelected(id); if(id.startsWith('unit-')) {setViewMode('mall');setActiveTab('all');} setShowDirectory(false); };
+  const focus = (id) => { setSelected(id); if(id.startsWith('unit-')) {setViewMode('mall');setWalkMode(false);setActiveTab('all');} setShowDirectory(false); };
   return (
     <main className="app-shell">
       <Canvas shadows dpr={[1, 1.35]} gl={{ antialias: true, powerPreference: "high-performance", alpha: false }} fallback={<div className="boot-fallback"><section><small>MLIMANI CITY · 3D VIEW</small><h1>3D graphics are unavailable in this browser.</h1><p>Try opening the experience in Safari or Chrome with WebGL enabled.</p></section></div>} camera={{ position: [320, 285, 360], fov: 44 }}>
-        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} />
+        <Experience selected={selected} setSelected={setSelected} viewMode={viewMode} walkMode={walkMode} />
       </Canvas>
 
       <header className="topbar">
@@ -483,10 +517,15 @@ export default function App() {
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
         <div className="top-center"><span className="live-dot" /> INTERACTIVE RECONSTRUCTION <i> / </i> EARLY ACCESS</div>
-        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
+        <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setWalkMode(false);setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setWalkMode(false);setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
       <div className="view-tag"><span>{viewMode === 'site' ? '01' : '02'}</span> {viewMode === 'site' ? 'SITE OVERVIEW' : 'MALL INTERIOR'} <b>·</b> 3D</div>
+      {viewMode === 'mall' && <button className={walkMode?'walk-toggle active':'walk-toggle'} onClick={()=>setWalkMode(v=>!v)}>{walkMode?'EXIT WALK':'WALK THROUGH'} <span>{walkMode?'WASD · ARROWS':'ENTER THE MALL'}</span></button>}
+      {viewMode === 'mall' && walkMode && <div className="walk-pad">
+        <button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'w'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))}>↑</button>
+        <div><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'a'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'a'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'a'}))}>←</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'s'}))}>↓</button><button onPointerDown={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'d'}))} onPointerUp={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'d'}))} onPointerLeave={()=>window.dispatchEvent(new KeyboardEvent('keyup',{key:'d'}))}>→</button></div>
+      </div>}
 
       <aside className={`directory-panel ${showDirectory ? 'visible' : 'hidden'}`}>
         <div className="panel-head">
