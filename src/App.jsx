@@ -388,7 +388,7 @@ export default function App() {
           <span className="brand-mark"><span /></span>
           <span><strong>MLIMANI CITY</strong><small>DAR ES SALAAM · TANZANIA</small></span>
         </a>
-        <div className="top-center"><span className="live-dot" /> DIGITAL TWIN <i> / </i> EARLY ACCESS</div>
+        <div className="top-center"><span className="live-dot" /> INTERACTIVE RECONSTRUCTION <i> / </i> EARLY ACCESS</div>
         <div className="top-controls"><button className={viewMode === 'site' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('site');setSelected('mall');setActiveTab('all');setQuery('')}}>SITE</button><button className={viewMode === 'mall' ? 'mode-btn active' : 'mode-btn'} onClick={() => {setViewMode('mall');setSelected('unit-shoppers');setActiveTab('all');setQuery('')}}>MALL INTERIOR</button><button className="top-action" onClick={() => setShowDirectory(v => !v)}><Layers3 size={15} /> DIRECTORY</button></div>
       </header>
 
@@ -438,9 +438,9 @@ export default function App() {
         <div className="intro-content">
           <div className="eyebrow"><span className="live-dot"/> A NEW PERSPECTIVE ON DAR ES SALAAM</div>
           <div className="intro-title">A place.<br/><em>In another dimension.</em></div>
-          <p>Step inside the digital counterpart of one of Tanzania’s landmark destinations.</p>
+          <p>Explore a 3D reconstruction of Mlimani City, informed by its published floor plan and photographic references.</p>
           <button className="enter-btn" onClick={() => setIntro(false)}>ENTER THE EXPERIENCE <ChevronRight size={17}/></button>
-          <div className="intro-meta"><span>MLIMANI CITY</span><span>06°46′ S / 39°12′ E</span><span>INTERACTIVE SITE MODEL</span></div>
+          <div className="intro-meta"><span>MLIMANI CITY</span><span>06°46′ S / 39°12′ E</span><span>FLOOR-PLAN INFORMED MODEL</span></div>
         </div>
         <div className="intro-bottom"><span>ARCHITECTURE · COMMERCE · COMMUNITY</span><span>SCROLL TO EXPLORE <span className="scroll-line"/></span></div>
       </div>}
