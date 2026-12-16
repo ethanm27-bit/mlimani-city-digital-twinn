@@ -305,8 +305,8 @@ function ParkingArea({ position, width = 42, depth = 24, rows = 2 }) {
 
 function ParkedCar({position=[0,0,0],color='#d8d9d5',rotation=0}) {
   return <group position={position} rotation={[0,rotation,0]}>
-    <mesh position={[0,.72,0]} castShadow><boxGeometry args={[2.05,1.05,4.25]}/><meshStandardMaterial color={color} metalness={.22} roughness={.38}}/></mesh>
-    <mesh position={[0,1.38,-.12]}><boxGeometry args={[1.72,.62,2.05]}/><meshStandardMaterial color="#5a7377" metalness={.48} roughness={.22}}/></mesh>
+    <mesh position={[0,.72,0]} castShadow><boxGeometry args={[2.05,1.05,4.25]}/><meshStandardMaterial color={color} metalness={.22} roughness={.38}/></mesh>
+    <mesh position={[0,1.38,-.12]}><boxGeometry args={[1.72,.62,2.05]}/><meshStandardMaterial color="#5a7377" metalness={.48} roughness={.22}/></mesh>
     {[-1,1].flatMap(side=>[-1.35,1.35].map(z=><mesh key={side+'-'+z} position={[side*1.02,.42,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.36,.36,.18,14]}/><meshStandardMaterial color="#252a2b"/></mesh>))}
     <mesh position={[0,.4,2.14]}><boxGeometry args={[1.7,.22,.08]}/><meshBasicMaterial color="#f6eee0"/></mesh>
   </group>;
