@@ -33,100 +33,127 @@ function FacadeGlass({ position, width, height, depth = 0.12, panes = 8, tint = 
 }
 
 function MallComplex({ selected, onSelect }) {
-  const cream = '#d4cbb7';
-  const pale = '#e2dac8';
-  const dark = '#26383a';
+  const stone = '#b5a58b';
+  const warmStone = '#c8b99d';
+  const charcoal = '#263237';
   return (
     <group position={[0, 0, 0]}>
-      {/* Main retail volume: massing is indicative; facade language is based on published exterior photographs. */}
-      <mesh position={[0, 5.1, 0]} castShadow receiveShadow onClick={onSelect}>
-        <boxGeometry args={[47, 10.2, 31]} />
-        <meshStandardMaterial color={selected ? '#d8bd89' : cream} roughness={0.78} />
+      {/* Broad, low-rise retail massing. Exact footprint and floor count remain unverified. */}
+      <mesh position={[0, 6.2, 0]} castShadow receiveShadow onClick={onSelect}>
+        <boxGeometry args={[116, 12.4, 76]} />
+        <meshStandardMaterial color="#d8d2c3" roughness={0.86} />
       </mesh>
-      {/* Lower retail wings and stepped entrance frontage */}
-      <mesh position={[-18, 3.4, 16]} castShadow onClick={onSelect}>
-        <boxGeometry args={[17, 6.8, 8]} />
-        <meshStandardMaterial color={pale} roughness={0.8} />
+      {/* Long parapet and shallow overhanging roof edge */}
+      <mesh position={[0, 12.65, 0]} castShadow>
+        <boxGeometry args={[119, 0.75, 79]} />
+        <meshStandardMaterial color="#eee9dc" roughness={0.72} />
       </mesh>
-      <mesh position={[17, 3.6, 15.5]} castShadow onClick={onSelect}>
-        <boxGeometry args={[13, 7.2, 9]} />
-        <meshStandardMaterial color={cream} roughness={0.8} />
+      <mesh position={[0, 11.95, 0]} castShadow>
+        <boxGeometry args={[117, 0.22, 77]} />
+        <meshStandardMaterial color="#8c8d83" roughness={0.75} />
       </mesh>
-      <mesh position={[0, 10.35, 0]} castShadow>
-        <boxGeometry args={[48.2, 0.55, 32.2]} />
-        <meshStandardMaterial color="#b6a98f" roughness={0.85} />
+      {/* Front elevation: a sequence of retail bays, glazed shopfronts and stone piers */}
+      <FacadeGlass position={[0, 3.35, 38.25]} width={104} height={5.3} panes={28} tint="#314b50" />
+      <FacadeGlass position={[0, 9.15, 38.25]} width={104} height={3.2} panes={24} tint="#53666a" />
+      {Array.from({ length: 15 }).map((_, i) => (
+        <mesh key={i} position={[-52 + i * 7.45, 3.55, 38.65]}>
+          <boxGeometry args={[0.62, 7.4, 0.8]} />
+          <meshStandardMaterial color={i % 3 === 0 ? stone : warmStone} roughness={0.9} />
+        </mesh>
+      ))}
+      {/* Textured stone-clad retail piers and dark sign fascia */}
+      {[-48, -24, 24, 48].map(x => (
+        <mesh key={x} position={[x, 5.7, 39.1]}>
+          <boxGeometry args={[4.2, 10.8, 1.25]} />
+          <meshStandardMaterial color={stone} roughness={0.96} />
+        </mesh>
+      ))}
+      <mesh position={[0, 7.1, 39.25]}>
+        <boxGeometry args={[20, 3.3, 1.4]} />
+        <meshStandardMaterial color={charcoal} roughness={0.58} />
       </mesh>
-      {/* Long glazed retail frontage */}
-      <FacadeGlass position={[0, 3.15, 15.62]} width={37} height={4.25} panes={14} tint="#314c52" />
-      <FacadeGlass position={[-18, 2.5, 20.08]} width={12.5} height={3.5} panes={5} tint="#344f54" />
-      <FacadeGlass position={[17, 2.6, 20.12]} width={9.5} height={3.7} panes={4} tint="#344f54" />
-      {/* Strong horizontal facade bands */}
-      <mesh position={[0, 5.65, 15.72]}>
-        <boxGeometry args={[46, 0.42, 0.5]} />
-        <meshStandardMaterial color="#b6a88c" />
+      <Html position={[0, 7.15, 40.1]} center distanceFactor={110} style={{ pointerEvents: 'none' }}>
+        <div className="mall-sign">MLIMANI CITY MALL</div>
+      </Html>
+      {/* Main glazed entrance recessed behind a dark architectural portal */}
+      <mesh position={[0, 4.1, 40.15]} castShadow>
+        <boxGeometry args={[16, 7.6, 0.55]} />
+        <meshStandardMaterial color="#202b30" roughness={0.55} />
       </mesh>
-      <mesh position={[0, 8.9, 15.58]}>
-        <boxGeometry args={[46, 0.32, 0.42]} />
-        <meshStandardMaterial color="#b7aa91" />
+      <FacadeGlass position={[0, 3.65, 40.48]} width={12.5} height={6.3} panes={6} tint="#182f38" />
+      <mesh position={[0, 7.55, 42.4]} castShadow>
+        <boxGeometry args={[22, 0.48, 5.2]} />
+        <meshStandardMaterial color="#f0ece1" roughness={0.62} />
       </mesh>
-      {/* Entrance portal and projecting canopy */}
-      <mesh position={[0, 4.1, 20.25]} castShadow>
-        <boxGeometry args={[13.5, 7.8, 0.65]} />
-        <meshStandardMaterial color="#c3b394" />
-      </mesh>
-      <FacadeGlass position={[0, 3.4, 20.62]} width={10.8} height={5.2} panes={5} tint="#203c44" />
-      <mesh position={[0, 7.15, 22.2]} castShadow>
-        <boxGeometry args={[17, 0.48, 5.4]} />
-        <meshStandardMaterial color="#d9cfb9" roughness={0.65} />
-      </mesh>
-      {[-7, 7].map(x => <mesh key={x} position={[x, 3.2, 21.6]} castShadow><boxGeometry args={[0.42, 6.4, 0.42]} /><meshStandardMaterial color="#c5b795" /></mesh>)}
-      {/* Repeated shopfront piers and signage panels */}
-      {Array.from({ length: 9 }).map((_, i) => (
-        <group key={i} position={[-18 + i * 4.5, 3.1, 15.95]}>
-          <mesh><boxGeometry args={[0.18, 4.9, 0.22]} /><meshStandardMaterial color="#c8b99a" /></mesh>
-          <mesh position={[0, 2.85, 0.14]}><boxGeometry args={[3.6, 0.42, 0.12]} /><meshStandardMaterial color={i % 2 ? '#52666a' : '#6c5b47'} /></mesh>
+      {/* Light metal entrance canopy: fine repeated rafters rather than a solid block */}
+      {Array.from({ length: 13 }).map((_, i) => (
+        <mesh key={i} position={[-9.6 + i * 1.6, 7.86, 42.2]}>
+          <boxGeometry args={[0.09, 0.12, 5.4]} />
+          <meshStandardMaterial color="#7b8580" metalness={0.62} roughness={0.32} />
+        </mesh>
+      ))}
+      {[-9, 9].map(x => <mesh key={x} position={[x, 3.8, 41.9]}><boxGeometry args={[0.42, 7.4, 0.42]} /><meshStandardMaterial color="#d6cbb5" /></mesh>)}
+      {/* Shop signage bands, varied in colour and width; no tenant names invented */}
+      {Array.from({ length: 11 }).map((_, i) => (
+        <group key={i} position={[-47 + i * 9.4, 6.35, 39.15]}>
+          <mesh><boxGeometry args={[6.7, 0.82, 0.18]} /><meshStandardMaterial color={['#35494c','#695b48','#4c5a56','#77705f'][i % 4]} roughness={0.65} /></mesh>
+          <mesh position={[0, -1.5, 0.04]}><boxGeometry args={[6.7, 0.12, 0.22]} /><meshStandardMaterial color="#d5c9b0" /></mesh>
         </group>
       ))}
-      {/* Roof plant, screened service zone and skylight strips */}
-      <mesh position={[12, 10.95, -5]} castShadow>
-        <boxGeometry args={[11, 1.25, 12]} />
-        <meshStandardMaterial color="#b7ad99" roughness={0.9} />
-      </mesh>
-      {[-9, -4, 1, 6].map(x => <mesh key={x} position={[x, 10.68, -1]}><boxGeometry args={[1.5, 0.12, 22]} /><meshStandardMaterial color="#80908a" metalness={0.35} roughness={0.35} /></mesh>)}
-      <Html position={[0, 13, 0]} center distanceFactor={85} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>MLIMANI CITY MALL</div>
+      {/* Side elevations retain continuous glazing and stone end walls */}
+      <FacadeGlass position={[58.2, 3.25, 0]} width={67} height={4.8} panes={18} tint="#3b5559" />
+      <FacadeGlass position={[-58.2, 3.25, 0]} width={67} height={4.8} panes={18} tint="#3b5559" />
+      {[-34, -17, 0, 17, 34].map(z => <mesh key={z} position={[58.55, 5.8, z]}><boxGeometry args={[0.7, 10.6, 3.2]} /><meshStandardMaterial color={warmStone} roughness={0.95} /></mesh>)}
+      {/* Roof plant and screened service structures */}
+      <mesh position={[35, 13.5, -18]} castShadow><boxGeometry args={[20, 1.8, 17]} /><meshStandardMaterial color="#b9b4a7" roughness={0.9} /></mesh>
+      <mesh position={[-31, 13.2, -12]}><boxGeometry args={[22, 1.1, 11]} /><meshStandardMaterial color="#c4c0b3" roughness={0.9} /></mesh>
+      <Html position={[0, 16.2, 0]} center distanceFactor={115} style={{ pointerEvents: 'none' }}>
+        <div className={\`scene-label \${selected ? 'active' : ''}\`}>SHOPPING MALL</div>
       </Html>
     </group>
   );
 }
 
 function OfficeBlock({ position, index, selected, onSelect }) {
-  const width = 13.5;
-  const depth = 11.5;
-  const height = 7.6;
-  const stone = index % 2 ? '#c9c2b1' : '#bcb8a8';
+  const width = 36;
+  const depth = 31;
+  const height = 8.6;
+  const stone = index % 2 ? '#c5b99f' : '#b7aa91';
   return (
     <group position={position}>
+      {/* Two-storey A-grade office block; dimensions are area-informed, not surveyed. */}
       <mesh position={[0, height / 2, 0]} castShadow receiveShadow onClick={onSelect}>
         <boxGeometry args={[width, height, depth]} />
-        <meshStandardMaterial color={selected ? '#d8bd89' : stone} roughness={0.82} />
+        <meshStandardMaterial color={selected ? '#d6bd91' : '#d0c9b9'} roughness={0.86} />
       </mesh>
-      {/* Two clearly articulated office floors */}
-      {[2.15, 5.35].map((y, floor) => (
+      <mesh position={[0, height + 0.2, 0]} castShadow>
+        <boxGeometry args={[width + 1.2, 0.4, depth + 1.2]} />
+        <meshStandardMaterial color="#343c3b" roughness={0.68} />
+      </mesh>
+      {/* Two continuous ribbon-window floors */}
+      {[2.15, 6.05].map((y, floor) => (
         <group key={floor}>
-          <FacadeGlass position={[0, y, depth / 2 + 0.08]} width={width - 2.1} height={1.55} panes={6} tint="#526b70" />
-          <mesh position={[0, y - 1.05, depth / 2 + 0.1]}>
-            <boxGeometry args={[width + 0.3, 0.22, 0.48]} />
-            <meshStandardMaterial color="#d9d0bc" />
+          <FacadeGlass position={[0, y, depth / 2 + 0.12]} width={width - 3.5} height={2.05} panes={12} tint="#526a6d" />
+          <FacadeGlass position={[0, y, -depth / 2 - 0.12]} width={width - 3.5} height={2.05} panes={12} tint="#526a6d" />
+          <mesh position={[0, y - 1.25, depth / 2 + 0.18]}>
+            <boxGeometry args={[width + 0.5, 0.32, 0.72]} />
+            <meshStandardMaterial color="#d9d0bd" roughness={0.8} />
           </mesh>
         </group>
       ))}
-      {/* Stone-clad end piers and roof parapet */}
-      {[-1, 1].map(side => <mesh key={side} position={[side * (width / 2 - 0.48), 3.8, depth / 2 + 0.16]}><boxGeometry args={[0.82, 7.2, 0.42]} /><meshStandardMaterial color="#a99d84" /></mesh>)}
-      <mesh position={[0, height + 0.18, 0]}><boxGeometry args={[width + 0.7, 0.36, depth + 0.7]} /><meshStandardMaterial color="#a99f89" /></mesh>
-      <mesh position={[0, 0.45, depth / 2 + 0.2]}><boxGeometry args={[2.2, 0.9, 0.25]} /><meshStandardMaterial color="#344b4e" /></mesh>
-      <Html position={[0, height + 1.8, 0]} center distanceFactor={78} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
+      {/* Stone-clad end piers, characteristic of the office park photographs */}
+      {[-1, 1].map(side => (
+        <mesh key={side} position={[side * (width / 2 - 1.1), 4.25, depth / 2 + 0.22]}>
+          <boxGeometry args={[2.1, 8.1, 0.72]} />
+          <meshStandardMaterial color={stone} roughness={0.94} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.55, depth / 2 + 0.24]}>
+        <boxGeometry args={[3.6, 1.1, 0.28]} />
+        <meshStandardMaterial color="#293c40" />
+      </mesh>
+      <Html position={[0, height + 2.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
+        <div className={\`scene-label \${selected ? 'active' : ''}\`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
       </Html>
     </group>
   );
@@ -134,25 +161,39 @@ function OfficeBlock({ position, index, selected, onSelect }) {
 
 function ConferenceCentre({ selected, onSelect }) {
   return (
-    <group position={[-39, 0, -31]}>
-      <mesh position={[0, 4.1, 0]} castShadow receiveShadow onClick={onSelect}>
-        <boxGeometry args={[31, 8.2, 22]} />
-        <meshStandardMaterial color={selected ? '#d8bd89' : '#c9c0ac'} roughness={0.82} />
+    <group position={[-112, 0, -64]}>
+      {/* Distinctive long, low conference building with glazed wings and stone entrance. */}
+      <mesh position={[0, 4.5, 0]} castShadow receiveShadow onClick={onSelect}>
+        <boxGeometry args={[76, 9, 56]} />
+        <meshStandardMaterial color="#d5d0c3" roughness={0.84} />
       </mesh>
-      <mesh position={[0, 8.35, 0]} castShadow>
-        <boxGeometry args={[32, 0.55, 23]} />
-        <meshStandardMaterial color="#a99d84" />
+      {/* Broad shallow sloping white roof, matching the published exterior photographs. */}
+      <mesh position={[0, 9.3, 0]} rotation={[0.035, 0, -0.035]} castShadow>
+        <boxGeometry args={[80, 0.9, 60]} />
+        <meshStandardMaterial color="#f0eee5" roughness={0.55} />
       </mesh>
-      {/* Broad event foyer glazing */}
-      <FacadeGlass position={[0, 3.15, 11.12]} width={23} height={4.7} panes={10} tint="#314d52" />
-      <mesh position={[0, 5.85, 11.28]}><boxGeometry args={[27, 0.38, 0.42]} /><meshStandardMaterial color="#a99b80" /></mesh>
-      {/* Entrance canopy and supporting columns */}
-      <mesh position={[0, 6.1, 14.2]} castShadow><boxGeometry args={[17, 0.5, 5.8]} /><meshStandardMaterial color="#d8cfbc" /></mesh>
-      {[-7, -3.5, 3.5, 7].map(x => <mesh key={x} position={[x, 2.9, 13.4]} castShadow><boxGeometry args={[0.38, 5.6, 0.38]} /><meshStandardMaterial color="#b6a98e" /></mesh>)}
-      {/* Recessed high-level clerestory band */}
-      <FacadeGlass position={[0, 7.15, 11.1]} width={20} height={1.15} panes={8} tint="#536b6c" />
-      <Html position={[0, 10.4, 0]} center distanceFactor={80} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>CONFERENCE CENTRE</div>
+      {/* Deep glass curtain wall across the front and side elevations */}
+      <FacadeGlass position={[-22, 4.0, 28.2]} width={29} height={6.3} panes={12} tint="#526d70" />
+      <FacadeGlass position={[22, 4.0, 28.2]} width={29} height={6.3} panes={12} tint="#526d70" />
+      <FacadeGlass position={[-38.2, 4.0, 0]} width={54} height={6.1} panes={18} tint="#526d70" />
+      <FacadeGlass position={[38.2, 4.0, 0]} width={54} height={6.1} panes={18} tint="#526d70" />
+      {/* Central warm stone-clad identity wall */}
+      <mesh position={[0, 4.5, 29.1]} castShadow>
+        <boxGeometry args={[17, 8.2, 1.9]} />
+        <meshStandardMaterial color="#b49f7d" roughness={0.98} />
+      </mesh>
+      {Array.from({ length: 5 }).map((_, i) => <mesh key={i} position={[-6.4 + i * 3.2, 4.5, 30.12]}><boxGeometry args={[0.08, 7.8, 0.06]} /><meshStandardMaterial color="#d2c2a2" /></mesh>)}
+      <Html position={[0, 5.2, 30.3]} center distanceFactor={100} style={{ pointerEvents: 'none' }}>
+        <div className="conference-sign">MLIMANI CITY<br/>CONFERENCE CENTRE</div>
+      </Html>
+      {/* Canopied drop-off and flagpole approach */}
+      <mesh position={[0, 7.2, 35.2]} castShadow>
+        <boxGeometry args={[27, 0.55, 12]} />
+        <meshStandardMaterial color="#f0ede4" roughness={0.58} />
+      </mesh>
+      {[-12, -6, 6, 12].map(x => <mesh key={x} position={[x, 3.4, 35.1]}><boxGeometry args={[0.38, 6.8, 0.38]} /><meshStandardMaterial color="#e2ddd0" /></mesh>)}
+      <Html position={[0, 12.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
+        <div className={\`scene-label \${selected ? 'active' : ''}\`}>CONFERENCE CENTRE</div>
       </Html>
     </group>
   );
