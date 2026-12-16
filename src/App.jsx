@@ -9,12 +9,12 @@ import { Vector3 } from 'three';
 const destinations = [
   { id: 'mall', name: 'Shopping Mall', type: 'Retail', detail: 'Tanzania’s first indoor air-conditioned shopping mall, opened in November 2006. The official site describes approximately 30,000 m² of retail space.', zone: 'Mall', position: [0, 0, 0], icon: 'retail', facts: ['Approx. 30,000 m² (official property information)', 'Opened November 2006', 'MDS Architecture documents a 10,000 m² Phase 2 addition to an existing 20,000 m² centre', 'Single-storey massing in this model is indicative, not a measured footprint'] },
   { id: 'conference', name: 'Conference Centre', type: 'Events & meetings', detail: 'A separate conference and events facility within the Mlimani City complex. The public site provides dedicated venue and floor-plan information.', zone: 'Conference', position: [-104, 0, 28], icon: 'events', facts: ['Dedicated conference halls and meeting facilities', 'Separate facility from the retail mall', 'Exact external dimensions are not publicly verified'] },
-  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -58], icon: 'office', facts: ['Six double-storey A-grade buildings', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'The official office-park page gives approximately 15,000 m² total lettable space', 'Exact footprints, orientation and tenant allocation remain unverified'] },
-  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -58], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
-  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, -17], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
-  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, -17], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
-  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [95, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
-  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [140, 0, 24], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-1', name: 'Office Building 01', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-225, 0, -48], icon: 'office', facts: ['Six double-storey A-grade buildings', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'The official office-park page gives approximately 15,000 m² total lettable space', 'Exact footprints, orientation and tenant allocation remain unverified'] },
+  { id: 'office-2', name: 'Office Building 02', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-170, 0, -48], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
+  { id: 'office-3', name: 'Office Building 03', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-225, 0, -7], icon: 'office', facts: ['Part of the six-building A-grade office park', 'Owner reporting describes approximately 2,600 m² per building and 90 parking bays per building', 'Exact footprint and tenant allocation are not publicly verified'] },
+  { id: 'office-4', name: 'Office Building 04', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-170, 0, -7], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-5', name: 'Office Building 05', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-225, 0, 34], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
+  { id: 'office-6', name: 'Office Building 06', type: 'Offices', detail: 'One of six double-storey A-grade office buildings in the Mlimani City Office Park.', zone: 'Office Park', position: [-170, 0, 34], icon: 'office', facts: ['Part of the six-building office park', 'Office park totals approximately 15,000 m² lettable space', 'Exact tenant allocation and footprint are not publicly verified'] },
   // Historical tenant references from Turnstar Holdings Annual Report 2023.
   { id: 'tenant-mr-price', name: 'Mr Price', type: 'Fashion & apparel', detail: 'Named in Turnstar Holdings’ 2023 annual report. This is a historical tenant reference; current occupancy and exact unit location have not been independently verified.', zone: 'Mall tenant record', position: [0, 0, 0], icon: 'tenant', facts: ['Source: Turnstar Holdings Annual Report 2023', 'Historical directory reference, not a live tenancy confirmation', 'Exact shop / office unit is not mapped in this reconstruction'] },
   { id: 'tenant-woolworths', name: 'Woolworths', type: 'Department store', detail: 'Named in Turnstar Holdings’ 2023 annual report. This is a historical tenant reference; current occupancy and exact unit location have not been independently verified.', zone: 'Mall tenant record', position: [0, 0, 0], icon: 'tenant', facts: ['Source: Turnstar Holdings Annual Report 2023', 'Historical directory reference, not a live tenancy confirmation', 'Exact shop / office unit is not mapped in this reconstruction'] },
@@ -146,9 +146,9 @@ function MallComplex({ selected, onSelect }) {
       {/* Roof plant and screened service structures */}
       <mesh position={[35, 13.5, -18]} castShadow><boxGeometry args={[20, 1.8, 17]} /><meshStandardMaterial color="#b9b4a7" roughness={0.9} /></mesh>
       <mesh position={[-31, 13.2, -12]}><boxGeometry args={[22, 1.1, 11]} /><meshStandardMaterial color="#c4c0b3" roughness={0.9} /></mesh>
-      <Html position={[0, 16.2, 0]} center distanceFactor={115} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>SHOPPING MALL</div>
-      </Html>
+      {selected && <Html position={[0, 16.2, 0]} center distanceFactor={115} style={{ pointerEvents: 'none' }}>
+        <div className="scene-label active">SHOPPING MALL</div>
+      </Html>}
     </group>
   );
 }
@@ -211,9 +211,9 @@ function OfficeBlock({ position, index, selected, onSelect }) {
       <mesh position={[0,height+1.1,0]}><boxGeometry args={[width-4,.12,depth-4]}/><meshStandardMaterial color="#7c918c" roughness={.8}/></mesh>
       <Html position={[0,1.1,depth/2+1.1]} center distanceFactor={70} style={{pointerEvents:'none'}}><div className="office-entrance">OFFICE {String(index+1).padStart(2,'0')}</div></Html>
 
-      <Html position={[0, height + 2.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>OFFICE {String(index + 1).padStart(2, '0')}</div>
-      </Html>
+      {selected && <Html position={[0, height + 2.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
+        <div className="scene-label active">OFFICE {String(index + 1).padStart(2, '0')}</div>
+      </Html>}
     </group>
   );
 }
@@ -261,9 +261,9 @@ function ConferenceCentre({ selected, onSelect }) {
         <meshStandardMaterial color="#f0ede4" roughness={0.58} />
       </mesh>
       {[-12, -6, 6, 12].map(x => <mesh key={x} position={[x, 3.4, 35.1]}><boxGeometry args={[0.38, 6.8, 0.38]} /><meshStandardMaterial color="#e2ddd0" /></mesh>)}
-      <Html position={[0, 12.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
-        <div className={`scene-label ${selected ? 'active' : ''}`}>CONFERENCE CENTRE</div>
-      </Html>
+      {selected && <Html position={[0, 12.2, 0]} center distanceFactor={105} style={{ pointerEvents: 'none' }}>
+        <div className="scene-label active">CONFERENCE CENTRE</div>
+      </Html>}
     </group>
   );
 }
@@ -319,34 +319,44 @@ function Site({ selected, setSelected }) {
       [-57, -37], [-54, -25], [-55, 3], [-52, 28], [-44, 39], [-28, 42], [-10, 42], [12, 42], [30, 39], [53, 31],
       [62, 15], [62, -7], [60, -31], [45, -42], [25, -44], [2, -44], [-23, -43], [-45, -40],
       [-24, 23], [-30, 24], [25, 27], [31, 28], [50, -3], [52, 5], [-51, 13], [-48, 17],
-      [-12, 29], [7, 30], [18, -36], [8, -37], [-44, -8], [-48, -2]
+      [-12, 29], [7, 30], [18, -36], [8, -37], [-44, -8], [-48, -2],
+      [-250,-112],[-250,-72],[-250,-32],[-250,8],[-250,48],[-250,88],
+      [-222,-112],[-185,-112],[-148,-112],[-111,-112],[-74,-112],
+      [-214,75],[-181,75],[-148,75],[-58,82],[ -18,82],[22,82],[62,82],[102,82]
     ];
     return points;
   }, []);
   const officePositions = [
-    [-172, 0, -48], [-127, 0, -48],
-    [-172, 0, -7], [-127, 0, -7],
-    [-172, 0, 34], [-127, 0, 34]
+    [-225, 0, -48], [-170, 0, -48],
+    [-225, 0, -7], [-170, 0, -7],
+    [-225, 0, 34], [-170, 0, 34]
   ];
   return (
     <group>
       {/* Landscape/site ground. Circulation is indicative, not surveyed. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]} receiveShadow>
-        <planeGeometry args={[360, 280]} />
+        <planeGeometry args={[560, 360]} />
         <meshStandardMaterial color="#52634f" roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.23, 0]}>
-        <planeGeometry args={[340, 260]} />
+        <planeGeometry args={[520, 320]} />
         <meshStandardMaterial color="#b6b09e" roughness={1} />
       </mesh>
       {/* Main access road and internal drives */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, 91]}>
-        <planeGeometry args={[360, 14]} /><meshStandardMaterial color="#444e4e" roughness={1} />
+        <planeGeometry args={[500, 18]} /><meshStandardMaterial color="#444e4e" roughness={1} />
       </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.105, 81.5]}>
+        <planeGeometry args={[500, 2.2]} /><meshStandardMaterial color="#d1c8b7" roughness={1} />
+      </mesh>
+      {Array.from({length:24}).map((_,i)=><mesh key={'road-dash-'+i} rotation={[-Math.PI/2,0,0]} position={[-230+i*20,-0.145,91]}>
+        <planeGeometry args={[8,.18]}/><meshBasicMaterial color="#e2dfd4"/>
+      </mesh>)}
+      {Array.from({length:13}).map((_,i)=><Tree key={'road-tree-'+i} position={[-228+i*38,0,112]} />)}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[48, -0.15, 8]}>
         <planeGeometry args={[240, 8]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[75, -0.145, -5]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-155, -0.145, -5]}>
         <planeGeometry args={[9, 170]} /><meshStandardMaterial color="#59615e" roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-75, -0.14, -11]}>
@@ -360,22 +370,21 @@ function Site({ selected, setSelected }) {
       <ParkingArea position={[-77, 0, 53]} width={72} depth={34} />
       <ParkingArea position={[0, 0, 70]} width={100} depth={22} rows={1} />
       <ParkingArea position={[83, 0, 55]} width={54} depth={32} />
-      <ParkingArea position={[-116, 0, -111]} width={64} depth={24} rows={1} />
+      <ParkingArea position={[-104, 0, 73]} width={48} depth={20} rows={1} />
       {/* Office park parking court and access loop; site alignment remains indicative. */}
-      <ParkingArea position={[122, 0, 58]} width={104} depth={30} rows={2} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[119, -0.13, -6]}>
+      <ParkingArea position={[-198, 0, 65]} width={104} depth={30} rows={2} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-155, -0.13, -6]}>
         <planeGeometry args={[9, 145]} /><meshStandardMaterial color="#525b58" roughness={1} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[120, -0.11, -82]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-190, -0.11, -82]}>
         <planeGeometry args={[72, 5]} /><meshStandardMaterial color="#d2c9b5" roughness={1} />
       </mesh>
       {/* Conference arrival court */}
-      <ParkingArea position={[-115, 0, -111]} width={64} depth={24} rows={1} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-112, -0.12, -28]}>
         <planeGeometry args={[58, 7]} /><meshStandardMaterial color="#d2c9b5" roughness={1} />
       </mesh>
       {/* Office-park arrival marker: stone sign and controlled gate, placed schematically. */}
-      <group position={[75,0,88]}>
+      <group position={[-180,0,88]}>
         <mesh position={[-9,2.1,0]} castShadow><boxGeometry args={[15,4.2,1.1]}/><meshStandardMaterial color="#b9a17d" roughness={.95}/></mesh>
         <Html position={[-9,2.2,.62]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className="office-park-sign">MLIMANI CITY<br/>OFFICE PARK</div></Html>
         {[-1,1].map(side=><mesh key={side} position={[side*12,1.5,0]}><boxGeometry args={[.22,3,.22]}/><meshStandardMaterial color="#9da6a0" metalness={.65} roughness={.35}/></mesh>)}
@@ -439,7 +448,7 @@ function MallInterior({selected,setSelected}) {
         <mesh position={[0,4.45,0]}><boxGeometry args={[unit.w+.5,.22,unit.d+.5]}/><meshStandardMaterial color="#f2efe7"/></mesh>
         <mesh position={[0,2.05,front*(unit.d/2+.09)]}><boxGeometry args={[Math.max(3,unit.w-1),3.5,.12]}/><meshStandardMaterial color="#35535a" metalness={.3} roughness={.25}/></mesh>
         {Array.from({length:Math.max(2,Math.floor(unit.w/4))}).map((_,j)=><mesh key={j} position={[-unit.w/2+2+j*4,2.05,front*(unit.d/2+.17)]}><boxGeometry args={[.07,3.5,.06]}/><meshStandardMaterial color="#b7ae9a"/></mesh>)}
-        <Html position={[0,5.7,0]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className={active?'mall-unit-label active':'mall-unit-label'}>{unit.name}</div></Html>
+        {active && <Html position={[0,5.7,0]} center distanceFactor={75} style={{pointerEvents:'none'}}><div className="mall-unit-label active">{unit.name}</div></Html>}
       </group>;
     })}
     {[-13,13].map((z,side)=><group key={side}>{Array.from({length:18}).map((_,i)=><group key={i} position={[-144+i*17,0,z]}><mesh position={[0,2.7,0]}><cylinderGeometry args={[.32,.38,5.4,12]}/><meshStandardMaterial color="#b8b3a7"/></mesh><mesh position={[0,5.45,0]}><cylinderGeometry args={[.55,.55,.2,12]}/><meshStandardMaterial color="#9d9b91"/></mesh></group>)}</group>)}
@@ -492,10 +501,10 @@ function ArrivalSequence({ trigger, step, controlsRef, onComplete }) {
   useEffect(() => {
     if (!trigger || !controlsRef.current) return;
     const stops = [
-      { position: [164, 104, 148], target: [0, 4, 0] },
-      { position: [88, 54, 122], target: [0, 6, 34] },
-      { position: [-18, 62, 30], target: [-112, 5, -64] },
-      { position: [-112, 72, 118], target: [-150, 4, -8] }
+      { position: [180, 205, 275], target: [-82, 4, 4] },
+      { position: [82, 62, 128], target: [0, 6, 34] },
+      { position: [-26, 68, 30], target: [-104, 5, 28] },
+      { position: [-92, 78, 128], target: [-198, 4, -7] }
     ];
     const stop = stops[step] || stops[0];
     flight.current = {
@@ -523,9 +532,18 @@ function ArrivalSequence({ trigger, step, controlsRef, onComplete }) {
 
 function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger, arrivalStep, arrivalPlaying, tourActive, onArrivalComplete }) {
   const controls = useRef(null);
+  const firstSiteView = useRef(true);
   const { camera } = useThree();
   useEffect(() => {
-    if (!controls.current || arrivalPlaying || tourActive || (walkMode && viewMode === 'mall')) return;
+    if (!controls.current) return;
+    if (firstSiteView.current && viewMode === 'site' && !arrivalPlaying && !tourActive) {
+      firstSiteView.current = false;
+      controls.current.target.set(-82, 4, 4);
+      camera.position.set(180, 205, 275);
+      controls.current.update();
+      return;
+    }
+    if (arrivalPlaying || tourActive || (walkMode && viewMode === 'mall')) return;
     if (viewMode === 'mall') {
       const unit = mallUnits.find(item => item.id === selected);
       const target = unit ? [unit.x, 0, unit.z] : [0, 0, 0];
@@ -549,13 +567,13 @@ function Experience({ selected, setSelected, viewMode, walkMode, arrivalTrigger,
       {viewMode === 'mall' ? <MallInterior selected={selected} setSelected={setSelected}/> : <Site selected={selected} setSelected={setSelected} />}
       <WalkControls enabled={walkMode && viewMode === 'mall'} />
       <ArrivalSequence trigger={arrivalTrigger} step={arrivalStep} controlsRef={controls} onComplete={onArrivalComplete} />
-      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault enableDamping dampingFactor={0.08} rotateSpeed={0.32} zoomSpeed={0.72} panSpeed={0.55} minDistance={38} maxDistance={420} maxPolarAngle={Math.PI / 2.35} minPolarAngle={0.42} target={[0, 4, 0]} />
+      <OrbitControls ref={controls} enabled={!arrivalPlaying && (!walkMode || viewMode !== 'mall')} makeDefault enableDamping={false} enablePan={false} rotateSpeed={0.16} zoomSpeed={0.62} minDistance={42} maxDistance={520} maxPolarAngle={1.2} minPolarAngle={0.48} target={[-82, 4, 4]} />
     </>
   );
 }
 
 export default function App() {
-  const [selected, setSelected] = useState('mall');
+  const [selected, setSelected] = useState(null);
   const [viewMode, setViewMode] = useState('site');
   const [walkMode, setWalkMode] = useState(false);
   const [query, setQuery] = useState('');
